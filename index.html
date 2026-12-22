@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davpitality Enterprise PMS v3.1 — Indonesian Hospitality ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --navy: #0F2942;
+      --navy-hover: #173A5C;
+      --blue: #1D4ED8;
+      --blue-hover: #1E40AF;
+      --emerald: #059669;
+      --amber: #D97706;
+      --crimson: #DC2626;
+      --sidebar-w: 252px;
+      --header-h: 56px;
+      --radius: 6px;
+    }
+    [data-theme="light"] {
+      --bg-canvas: #F4F6F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-hover: #EEF2F6;
+      --border: #CBD5E1;
+      --border-hairline: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --input-bg: #FFFFFF;
+      --table-head: #F8FAFC;
+      --shadow-card: 0 1px 2px rgba(15, 41, 66, 0.05);
+      --shadow-lg: 0 12px 32px rgba(15, 41, 66, 0.16);
+    }
+    [data-theme="dark"] {
+      --bg-canvas: #0B1220;
+      --bg-surface: #111B2E;
+      --bg-subtle: #162238;
+      --bg-hover: #1D2D48;
+      --border: #2A3A4D;
+      --border-hairline: #223047;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --input-bg: #0B1220;
+      --table-head: #162238;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 13px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: var(--font-mono); }
+    .tabular { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .erp-card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+    .erp-input { background: var(--input-bg); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary); padding: 6px 10px; font-size: 12px; outline: none; }
+    .erp-input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: var(--radius); padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid transparent; white-space: nowrap; transition: background 120ms ease; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 4px 9px; font-size: 11px; }
+    .btn-primary { background: var(--blue); color: #FFF; border-color: var(--blue); }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
+    .btn-navy { background: var(--navy); color: #FFF; border-color: var(--navy); }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-hover); }
+    .btn-secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-hover); }
+    .btn-success { background: var(--emerald); color: #FFF; border-color: #047857; }
+    .btn-warning { background: var(--amber); color: #FFF; border-color: #B45309; }
+    .btn-danger { background: var(--crimson); color: #FFF; border-color: #B91C1C; }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+    .b-success { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+    .b-info    { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+    .b-warning { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+    .b-danger  { background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
+    .b-neutral { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+    [data-theme="dark"] .b-success { background: #064E3B; color: #A7F3D0; border-color: #065F46; }
+    [data-theme="dark"] .b-info    { background: #1E3A8A; color: #BFDBFE; border-color: #1D4ED8; }
+    [data-theme="dark"] .b-warning { background: #78350F; color: #FDE68A; border-color: #92400E; }
+    [data-theme="dark"] .b-danger  { background: #7F1D1D; color: #FECACA; border-color: #991B1B; }
+    [data-theme="dark"] .b-neutral { background: #1E293B; color: #E2E8F0; border-color: #334155; }
+
+    .erp-header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); background: var(--navy); color: #FFF; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid #091B2D; gap: 8px; }
+    .erp-sidebar { position: fixed; top: var(--header-h); left: 0; bottom: 0; width: var(--sidebar-w); background: var(--navy); color: #CBD5E1; border-right: 1px solid #091B2D; overflow-y: auto; overflow-x: hidden; transition: width 150ms ease, transform 180ms ease; z-index: 90; }
+    .erp-sidebar.collapsed { width: 64px; }
+    .erp-sidebar.collapsed .nav-label, .erp-sidebar.collapsed .nav-group, .erp-sidebar.collapsed .nav-badge { display: none; }
+    .erp-sidebar.collapsed .nav-item { justify-content: center; padding: 10px 0; }
+    .nav-group { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B; padding: 14px 14px 6px; }
+    .nav-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 14px; font-size: 12px; font-weight: 500; color: #CBD5E1; background: transparent; border: none; border-left: 3px solid transparent; text-align: left; cursor: pointer; }
+    .nav-item:hover { background: var(--navy-hover); color: #FFF; }
+    .nav-item.active { background: var(--navy-hover); color: #FFF; font-weight: 600; border-left-color: #60A5FA; }
+    .erp-main { margin-top: var(--header-h); margin-left: var(--sidebar-w); padding: 18px 22px 48px; min-height: calc(100vh - var(--header-h)); transition: margin-left 150ms ease; }
+    .erp-main.sidebar-collapsed { margin-left: 64px; }
+    @media (max-width: 1024px) {
+      .erp-sidebar { transform: translateX(-100%); width: var(--sidebar-w); }
+      .erp-sidebar.mobile-open { transform: translateX(0); }
+      .erp-main, .erp-main.sidebar-collapsed { margin-left: 0; padding: 14px 12px 40px; }
+    }
+
+    .erp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .erp-table th { background: var(--table-head); color: var(--text-muted); font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .erp-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-hairline); vertical-align: middle; }
+    .erp-table tbody tr:hover { background: var(--bg-hover); }
+
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .tab-btn { padding: 8px 14px; font-size: 12px; font-weight: 600; color: var(--text-muted); border: none; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+    .toast-stack { position: fixed; top: 14px; right: 14px; z-index: 700; display: flex; flex-direction: column; gap: 8px; width: min(370px, 92vw); pointer-events: none; }
+    .toast-item { pointer-events: auto; background: var(--bg-surface); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 10px 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .toast-item.success { border-left-color: var(--emerald); }
+    .toast-item.warning { border-left-color: var(--amber); }
+    .toast-item.error { border-left-color: var(--crimson); }
+
+    .backdrop { position: fixed; inset: 0; background: rgba(11, 18, 32, 0.5); z-index: 250; display: none; }
+    .backdrop.open { display: block; }
+    .right-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(640px, 100vw); background: var(--bg-surface); border-left: 1px solid var(--border); z-index: 260; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 180ms ease; box-shadow: var(--shadow-lg); }
+    .right-drawer.open { transform: translateX(0); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(11, 18, 32, 0.52); z-index: 320; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+
+    .api-drawer { position: fixed; left: 0; right: 0; bottom: 0; height: 260px; background: var(--bg-surface); border-top: 2px solid var(--navy); z-index: 160; display: none; flex-direction: column; box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.14); }
+    .api-drawer.open { display: flex; }
+
+    #auth-gate { position: fixed; inset: 0; z-index: 400; background: var(--bg-canvas); display: flex; overflow-y: auto; }
+    #app-shell { display: none; }
+
+    /* Stepper pills */
+    .step-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 3px; border: 1px solid var(--border-hairline); color: var(--text-muted); background: var(--bg-subtle); }
+    .step-pill.done { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+    .step-pill.current { background: #1D4ED8; color: #FFF; border-color: #1D4ED8; }
+    [data-theme="dark"] .step-pill.done { background: #064E3B; color: #A7F3D0; border-color: #065F46; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFF !important; color: #000 !important; font-size: 11px !important; }
+      #auth-gate { display: none !important; }
+      #app-shell { display: block !important; }
+      .erp-main { margin: 0 !important; padding: 0 !important; }
+      .modal-backdrop { position: static !important; background: none !important; display: block !important; padding: 0 !important; }
+      .modal-box { border: none !important; box-shadow: none !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; }
+      .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; background: #FFF !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastStack" class="toast-stack no-print" aria-live="polite"></div>
+
+  <!-- AUTHENTICATION GATE -->
+  <div id="auth-gate" class="no-print">
+    <div class="w-full min-h-screen grid lg:grid-cols-12">
+      <div class="lg:col-span-6 bg-[#0F2942] text-white p-8 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#091B2D]">
+        <div>
+          <div class="flex items-center gap-3.5">
+            <svg width="42" height="42" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="6" fill="#1D4ED8"/>
+              <path d="M10 9H18.2C23.8 9 27 12.2 27 18C27 23.8 23.8 27 18.2 27H10V9ZM14.2 12.6V23.4H18C21.2 23.4 22.8 21.4 22.8 18C22.8 14.6 21.2 12.6 18 12.6H14.2Z" fill="#FFFFFF"/>
+            </svg>
+            <div>
+              <div class="text-xl font-extrabold tracking-tight leading-none">Davpitality</div>
+              <div class="text-[11px] font-medium text-sky-200 tracking-wider uppercase mt-1">Enterprise PMS &bull; v3.1</div>
+            </div>
+          </div>
+          <h1 class="text-2xl lg:text-3xl font-bold tracking-tight mt-10 leading-snug max-w-lg">
+            Enterprise Hospitality ERP with Post-Served F&amp;B Folio &amp; Official Invoice Workflow
+          </h1>
+          <p class="text-sm text-slate-300 mt-4 max-w-lg leading-relaxed">
+            Sistem manajemen perhotelan terpadu berbasis RBAC ketat, mesin pajak Indonesia 2026 terverifikasi, integrasi otomatis F&amp;B ke Folio Tamu, penerbitan Invoice resmi, dan jurnal piutang real-time.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#173A5C] border border-sky-400/25 text-sky-100">UU HKPD 1/2022</span>
+            <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#173A5C] border border-sky-400/25 text-sky-100">PMK 131/2024</span>
+            <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#173A5C] border border-sky-400/25 text-sky-100">Permenaker 7/2016</span>
+            <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#173A5C] border border-sky-400/25 text-sky-100">UU Bea Meterai 10/2020</span>
+            <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#173A5C] border border-sky-400/25 text-sky-100">BI QRIS MDR 0,7%</span>
+          </div>
+        </div>
+        <div class="mt-10 pt-5 border-t border-white/10 flex flex-wrap justify-between gap-2 text-[11px] text-slate-400 font-mono">
+          <span>&copy; 2026 Davpitality Cloud Indonesia</span>
+          <span>Zero-Trust RBAC &bull; @davpitality.id</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 flex items-center justify-center p-6 lg:p-12">
+        <div class="w-full max-w-[460px] erp-card overflow-hidden">
+          <div class="grid grid-cols-2 border-b border-[var(--border)] bg-[var(--bg-subtle)] text-xs font-semibold">
+            <button id="authTabSignIn" type="button" onclick="switchAuthTab('signin')" class="py-3 border-b-2 border-[#1D4ED8] text-[#1D4ED8] bg-[var(--bg-surface)]">Masuk (Sign In)</button>
+            <button id="authTabRegister" type="button" onclick="switchAuthTab('register')" class="py-3 border-b-2 border-transparent text-[var(--text-muted)]">Daftar Akun Baru</button>
+          </div>
+          <div id="authBody" class="p-6"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED APPLICATION SHELL -->
+  <div id="app-shell">
+    <header class="erp-header no-print">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleSidebar()" class="p-1.5 rounded hover:bg-white/10 text-white" title="Toggle Sidebar" id="btnSidebarToggle"></button>
+        <div class="flex items-center gap-2 cursor-pointer shrink-0" onclick="navigateToDefault()">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="5" fill="#1D4ED8"/>
+            <path d="M10 9H18.2C23.8 9 27 12.2 27 18C27 23.8 23.8 27 18.2 27H10V9ZM14.2 12.6V23.4H18C21.2 23.4 22.8 21.4 22.8 18C22.8 14.6 21.2 12.6 18 12.6H14.2Z" fill="#FFFFFF"/>
+          </svg>
+          <div class="hidden sm:block leading-tight">
+            <div class="text-[12px] font-extrabold tracking-wide">DAVPITALITY</div>
+            <div class="text-[9.5px] text-sky-200 tracking-wider">ENTERPRISE PMS v3.1</div>
+          </div>
+        </div>
+        <select id="hdrProperty" onchange="switchProperty(this.value)" class="hidden md:block bg-[#173A5C] text-white border border-white/20 rounded px-2 py-1 text-[11px] font-medium outline-none cursor-pointer"></select>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openCommandPalette()" class="hidden sm:flex items-center gap-2 bg-[#173A5C] hover:bg-[#1E466E] border border-white/20 rounded px-2.5 py-1 text-[11px] text-slate-200">
+          <span id="icoSearchHdr"></span>
+          <span>Cari...</span>
+          <kbd class="font-mono text-[10px] px-1 rounded bg-[#0F2942] text-sky-200 border border-white/15">Ctrl+K</kbd>
+        </button>
+        <div id="hdrBizDate" class="hidden xl:flex items-center gap-1.5 px-2 py-1 rounded bg-[#173A5C] border border-white/15 font-mono text-[10.5px]"></div>
+        <div id="hdrClock" class="hidden lg:block font-mono text-[10.5px] text-sky-200 px-1.5"></div>
+        <button type="button" id="hdrDbBadge" onclick="if(state.currentUser?.role==='it_officer') navigate('api_studio')" class="hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded bg-[#173A5C] border border-white/15 font-mono text-[10.5px] text-emerald-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> LocalDB v4 &bull; Synced
+        </button>
+        <button type="button" onclick="toggleNotifPopover()" class="relative p-1.5 rounded hover:bg-white/10 text-white" title="Notifikasi">
+          <span id="icoBellHdr"></span>
+          <span id="notifDot" class="hidden absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-red-600 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button type="button" id="hdrApiBtn" onclick="toggleApiDrawer()" class="hidden p-1.5 rounded hover:bg-white/10 text-sky-300" title="Live API Monitor (IT Only)"></button>
+        <div class="relative pl-2 border-l border-white/20">
+          <button type="button" onclick="document.getElementById('profilePopover').classList.toggle('hidden')" class="flex items-center gap-2 hover:bg-white/10 rounded px-1.5 py-1">
+            <div id="hdrAvatar" class="w-7 h-7 rounded bg-[#1D4ED8] text-white font-bold text-[11px] flex items-center justify-center">U</div>
+            <div class="hidden md:block text-left leading-tight">
+              <div id="hdrName" class="text-[11px] font-semibold max-w-[110px] truncate">User</div>
+              <div id="hdrRole" class="text-[9.5px] text-sky-200">Role</div>
+            </div>
+          </button>
+          <div id="profilePopover" class="hidden absolute right-0 top-full mt-1 w-60 bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border)] rounded shadow-lg py-1 z-50 text-xs">
+            <div class="px-3 py-2 border-b border-[var(--border-hairline)]">
+              <div id="ppName" class="font-bold"></div>
+              <div id="ppEmail" class="text-[11px] text-[var(--text-muted)] font-mono truncate"></div>
+              <div id="ppRole" class="mt-1"></div>
+            </div>
+            <button type="button" onclick="toggleTheme();document.getElementById('profilePopover').classList.add('hidden')" class="w-full text-left px-3 py-2 hover:bg-[var(--bg-hover)] font-medium">Ganti Tema (Light / Dark Slate)</button>
+            <button type="button" onclick="document.getElementById('profilePopover').classList.add('hidden');handleLogout()" class="w-full text-left px-3 py-2 hover:bg-[var(--bg-hover)] text-[#DC2626] font-semibold">Keluar (Logout)</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <aside id="sidebar" class="erp-sidebar no-print"></aside>
+    <main id="mainContent" class="erp-main"><div id="viewRoot"></div></main>
+
+    <!-- Slide-up Live API Monitor Drawer (IT Officer ONLY) -->
+    <div id="apiDrawer" class="api-drawer no-print">
+      <div class="px-3 py-2 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex justify-between items-center text-xs">
+        <div class="font-mono font-bold">Live API Monitor — DavpitalityAPI v3.1</div>
+        <div class="flex gap-2">
+          <button type="button" onclick="state.apiLogs=[];renderApiDrawer()" class="btn btn-secondary btn-sm">Clear</button>
+          <button type="button" onclick="toggleApiDrawer()" class="btn btn-secondary btn-sm">Tutup</button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto">
+        <table class="erp-table font-mono text-[11px]">
+          <thead><tr><th>Waktu</th><th>Method</th><th>Endpoint</th><th>Status</th><th>Latency</th><th>Actor</th></tr></thead>
+          <tbody id="apiDrawerBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="drawerBackdrop" class="backdrop no-print" onclick="closeAllDrawers()"></div>
+    <aside id="folioDrawer" class="right-drawer no-print"></aside>
+    <aside id="orderDetailDrawer" class="right-drawer no-print"></aside>
+    <aside id="notifDrawer" class="right-drawer no-print" style="width:min(380px,100vw)"></aside>
+  </div>
+
+  <!-- Dedicated Modals -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div id="modalBox" class="modal-box"></div>
+  </div>
+  <div id="modal-fnb-folio" class="modal-backdrop" onclick="if(event.target===this) closeNamedModal('modal-fnb-folio')">
+    <div id="modalFnbFolioBox" class="modal-box" style="max-width:680px"></div>
+  </div>
+  <div id="modal-fnb-invoice" class="modal-backdrop" onclick="if(event.target===this) closeNamedModal('modal-fnb-invoice')">
+    <div id="modalFnbInvoiceBox" class="modal-box" style="max-width:740px"></div>
+  </div>
+  <div id="modal-print-invoice" class="modal-backdrop" onclick="if(event.target===this) closeNamedModal('modal-print-invoice')">
+    <div id="modalPrintInvoiceBox" class="modal-box" style="max-width:780px"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, ICONS & HELPERS
+       ========================================================================= */
+    const DB_KEY = 'davpitality_db_v4';
+    const SESSION_KEY = 'davpitality_session_v4';
+    const THEME_KEY = 'davpitality_theme_v4';
+
+    const ICONS = {
+      menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+      bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+      terminal: '<path d="m4 17 6-6-6-6M12 19h8"/>',
+      dashboard: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+      scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      bed: '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+      clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+      utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+      box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+      book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>',
+      moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>',
+      database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>'
+    };
+    const ico = (n, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">${ICONS[n] || ICONS.book}</svg>`;
+    const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const esc = escapeHtml;
+    const nowISO = () => new Date().toISOString();
+    const addDays = (iso, d) => { const x = new Date(iso + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + d); return x.toISOString().slice(0, 10); };
+
+    /* =========================================================================
+       2. VERIFIED 2026 INDONESIAN TAX ENGINE (window.IDTaxEngine)
+       ========================================================================= */
+    const DEFAULT_TAX_CONFIG = {
+      serviceChargeRate: 0.10,
+      pbjtHotelRate: 0.10,
+      pbjtFnbRate: 0.10,
+      pbjtHiburanKhususRate: 0.40,
+      ppnStatutoryRate: 0.12,
+      beaMeteraiThreshold: 5000000,
+      beaMeteraiFee: 10000,
+      pph23NpwpRate: 0.02,
+      pph23NonNpwpRate: 0.04,
+      qrisMdrRate: 0.007,
+      cashRoundingEnabled: true
+    };
+
+    window.IDTaxEngine = {
+      config: { ...DEFAULT_TAX_CONFIG },
+      setConfig(c) { this.config = { ...DEFAULT_TAX_CONFIG, ...c }; },
+      formatIDR(n) {
+        const v = Math.round(Number(n) || 0);
+        const s = Math.abs(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return v < 0 ? `-Rp ${s}` : `Rp ${s}`;
+      },
+      formatDateID(iso) {
+        if (!iso) return '-';
+        const m = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+        const p = String(iso).slice(0, 10).split('-');
+        return p.length === 3 ? `${p[2]} ${m[parseInt(p[1], 10) - 1] || p[1]} ${p[0]}` : iso;
+      },
+      formatTimeID(iso) {
+        if (!iso) return '-';
+        return String(iso).slice(11, 16);
+      },
+      toTerbilang(n) {
+        const num = Math.floor(Math.abs(Number(n) || 0));
+        if (num === 0) return 'Nol Rupiah';
+        const s = ['','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh','Sebelas'];
+        const sp = (x) => {
+          if (x < 12) return s[x];
+          if (x < 20) return sp(x - 10) + ' Belas';
+          if (x < 100) return sp(Math.floor(x / 10)) + ' Puluh' + (x % 10 ? ' ' + sp(x % 10) : '');
+          if (x < 200) return 'Seratus' + (x - 100 ? ' ' + sp(x - 100) : '');
+          if (x < 1000) return sp(Math.floor(x / 100)) + ' Ratus' + (x % 100 ? ' ' + sp(x % 100) : '');
+          if (x < 2000) return 'Seribu' + (x - 1000 ? ' ' + sp(x - 1000) : '');
+          if (x < 1000000) return sp(Math.floor(x / 1000)) + ' Ribu' + (x % 1000 ? ' ' + sp(x % 1000) : '');
+          if (x < 1000000000) return sp(Math.floor(x / 1000000)) + ' Juta' + (x % 1000000 ? ' ' + sp(x % 1000000) : '');
+          if (x < 1000000000000) return sp(Math.floor(x / 1000000000)) + ' Miliar' + (x % 1000000000 ? ' ' + sp(x % 1000000000) : '');
+          return sp(Math.floor(x / 1000000000000)) + ' Triliun' + (x % 1000000000000 ? ' ' + sp(x % 1000000000000) : '');
+        };
+        return `${Number(n) < 0 ? 'Minus ' : ''}${sp(num).replace(/\s+/g, ' ').trim()} Rupiah`;
+      },
+      validateNikNpwp(str) {
+        const d = String(str || '').replace(/\D/g, '');
+        if (d.length === 16) return { valid: true, status: 'OK_16', msg: 'Valid 16 digit (Standar Coretax / NIK-NPWP).' };
+        if (d.length === 15) return { valid: false, status: 'LEGACY_15', msg: 'Format 15 digit lama — tambahkan angka 0 di depan.' };
+        return { valid: false, status: 'INVALID', msg: `Saat ini ${d.length} digit (wajib 16 digit numerik).` };
+      },
+      calculate({ amount = 0, mode = 'exclusive', category = 'PBJT_FNB', applyMeterai = true, paymentMethod = 'NON_CASH', applyPph23 = false, vendorHasNpwp = true } = {}) {
+        const c = this.config;
+        const input = Math.max(0, Math.round(Number(amount) || 0));
+        const isPbjt = category.startsWith('PBJT');
+        const isPpn = category === 'PPN_NON_PBJT';
+        const scRate = isPbjt ? c.serviceChargeRate : 0;
+        const taxRate = category === 'PBJT_HIBURAN_KHUSUS' ? c.pbjtHiburanKhususRate
+          : category === 'PBJT_HOTEL' ? c.pbjtHotelRate
+          : isPpn ? c.ppnStatutoryRate * (11 / 12)
+          : c.pbjtFnbRate;
+
+        let base = 0, sc = 0, dpp = 0, dppNilaiLain = 0, tax = 0, roundingAdj = 0;
+        if (mode === 'inclusive') {
+          base = Math.round(input / ((1 + scRate) * (1 + taxRate)));
+          sc = Math.round(base * scRate);
+          dpp = base + sc;
+          dppNilaiLain = isPpn ? Math.round(dpp * 11 / 12) : dpp;
+          tax = isPpn ? Math.round(dppNilaiLain * c.ppnStatutoryRate) : Math.round(dpp * taxRate);
+          roundingAdj = input - (dpp + tax);
+        } else {
+          base = input;
+          sc = Math.round(base * scRate);
+          dpp = base + sc;
+          dppNilaiLain = isPpn ? Math.round(dpp * 11 / 12) : dpp;
+          tax = isPpn ? Math.round(dppNilaiLain * c.ppnStatutoryRate) : Math.round(dpp * taxRate);
+        }
+        const subtotalDoc = base + sc + tax + roundingAdj;
+        const beaMeterai = applyMeterai && subtotalDoc > c.beaMeteraiThreshold ? c.beaMeteraiFee : 0;
+        const exactTotal = subtotalDoc + beaMeterai;
+        const pph23Rate = applyPph23 ? (vendorHasNpwp ? c.pph23NpwpRate : c.pph23NonNpwpRate) : 0;
+        const pph23 = applyPph23 ? Math.round(base * pph23Rate) : 0;
+        const netAfterWht = exactTotal - pph23;
+        let cashRounding = 0, payableTotal = netAfterWht;
+        if (paymentMethod === 'TUNAI' && c.cashRoundingEnabled) {
+          payableTotal = Math.round(netAfterWht / 100) * 100;
+          cashRounding = payableTotal - netAfterWht;
+        }
+        const qrisMdr = paymentMethod === 'QRIS' ? Math.round(payableTotal * c.qrisMdrRate) : 0;
+        const delta = payableTotal - (base + sc + tax + roundingAdj + beaMeterai - pph23 + cashRounding);
+        return {
+          mode, category, base, scRate, sc, dpp, dppNilaiLain, taxRate, tax,
+          pbjt: isPbjt ? tax : 0, ppn: isPpn ? tax : 0,
+          roundingAdj, beaMeterai, exactTotal, pph23Rate, pph23,
+          cashRounding, payableTotal, qrisMdr, delta,
+          terbilang: this.toTerbilang(payableTotal)
+        };
+      },
+      splitServiceCharge(pool) {
+        const p = Math.max(0, Math.round(Number(pool) || 0));
+        const breakage = Math.round(p * 0.03);
+        const hr = Math.round(p * 0.02);
+        return { total: p, breakage, hr, staff: p - breakage - hr };
+      }
+    };
+    const fmtIDR = (n) => IDTaxEngine.formatIDR(n);
+    const fmtDate = (d) => IDTaxEngine.formatDateID(d);
+
+    /* =========================================================================
+       3. RBAC & 13-MODULE REGISTRY
+       ========================================================================= */
+    const ROLE_META = {
+      it_officer:      { label: 'IT Officer',      badge: 'b-info',    landing: 'dashboard' },
+      general_manager: { label: 'General Manager', badge: 'b-success', landing: 'dashboard' },
+      fo:              { label: 'Front Office',    badge: 'b-info',    landing: 'front_office' },
+      fb_pos:          { label: 'F&B / POS',       badge: 'b-neutral', landing: 'fnb_pos' },
+      hk:              { label: 'Housekeeping',    badge: 'b-warning', landing: 'housekeeping' }
+    };
+
+    const MODULES = [
+      { id: 'dashboard',    label: 'Executive Dashboard',      group: 'Utama',            icon: 'dashboard' },
+      { id: 'tax_rules',    label: 'Aturan, Pajak & Sum RI',   group: 'Utama',            icon: 'scale' },
+      { id: 'portal',       label: 'Corporate Portal & RFP',   group: 'Utama',            icon: 'globe' },
+      { id: 'front_office', label: 'Front Office & Room Rack', group: 'Operasional',      icon: 'bed' },
+      { id: 'reservations', label: 'Reservations & Folios',    group: 'Operasional',      icon: 'calendar' },
+      { id: 'housekeeping', label: 'Housekeeping Console',     group: 'Operasional',      icon: 'clipboard' },
+      { id: 'fnb_pos',      label: 'F&B / POS & KOT',          group: 'Operasional',      icon: 'utensils' },
+      { id: 'banquet_golf', label: 'Banquet, MICE & Events',   group: 'Operasional',      icon: 'flag' },
+      { id: 'ilogistic',    label: 'iLogistic & Procurement',  group: 'Keuangan & Audit', icon: 'box' },
+      { id: 'back_office',  label: 'Back Office & GL Ledger',  group: 'Keuangan & Audit', icon: 'book' },
+      { id: 'night_audit',  label: 'Night Audit Runner',       group: 'Keuangan & Audit', icon: 'moon' },
+      { id: 'api_studio',   label: 'Backend API & DB Studio',  group: 'Sistem & IT',      icon: 'database' },
+      { id: 'it_rbac',      label: 'IT User & RBAC',           group: 'Sistem & IT',      icon: 'shield' }
+    ];
+
+    const ACCESS_MATRIX = {
+      it_officer:      MODULES.map(m => m.id),
+      general_manager: ['dashboard','tax_rules','portal','front_office','reservations','housekeeping','fnb_pos','ilogistic','back_office','banquet_golf','night_audit'],
+      fo:              ['front_office','reservations','housekeeping','fnb_pos'],
+      fb_pos:          ['fnb_pos'],
+      hk:              ['housekeeping']
+    };
+
+    const hasAccess = (role, route) => (ACCESS_MATRIX[role] || []).includes(route);
+    const canViewTaxAndSums = () => !!(state.currentUser && (state.currentUser.role === 'general_manager' || state.currentUser.role === 'it_officer'));
+
+    const DEMO_ACCOUNTS = [
+      { username: 'it.officer', email: 'it.officer@davpitality.id', password: 'DavpIT#2026',      fullName: 'Hendra Wijaya', role: 'it_officer',      status: 'ACTIVE' },
+      { username: 'gm.davp',    email: 'gm@davpitality.id',         password: 'DavpGM#2026',      fullName: 'Budi Santoso',  role: 'general_manager', status: 'ACTIVE' },
+      { username: 'fo.sinta',   email: 'fo.sinta@davpitality.id',   password: 'DavpFO#2026',      fullName: 'Sinta Kusuma',  role: 'fo',              status: 'ACTIVE' },
+      { username: 'hk.budi',    email: 'hk.budi@davpitality.id',    password: 'DavpHK#2026',      fullName: 'Budi Pratama',  role: 'hk',              status: 'ACTIVE' },
+      { username: 'fb.dina',    email: 'fb.dina@davpitality.id',    password: 'DavpFB#2026',      fullName: 'Dina Lestari',  role: 'fb_pos',          status: 'ACTIVE' },
+      { username: 'fo.reza',    email: 'fo.reza@davpitality.id',    password: 'DavpPending#2026', fullName: 'Reza Mahendra', role: 'fo',              status: 'PENDING_IT_APPROVAL' },
+      { username: 'fb.tiara',   email: 'fb.tiara@davpitality.id',   password: 'DavpPending#2026', fullName: 'Tiara Anjani',  role: 'fb_pos',          status: 'PENDING_IT_APPROVAL' }
+    ];
+
+    /* =========================================================================
+       4. APPLICATION STATE & SEED DATA
+       ========================================================================= */
+    const state = {
+      currentUser: null, authTab: 'signin', authMsg: null, view: 'dashboard',
+      bizDate: '2026-12-22', activeProperty: 'DHY', lastNightAuditDate: '',
+      apiLogs: [], charts: {},
+      // Sub-view UI states
+      foView: 'grid', foFilter: 'ALL',
+      fnbTab: 'kot', // default to Antrean KOT & Penyajian so workflow shines immediately
+      posOutlet: 'Restoran', posOrderType: 'Dine-In / Meja', posTable: 'Meja 01', posRoomTarget: '',
+      posCat: 'ALL', posSearch: '', posCart: [],
+      kotFilter: 'SEMUA',
+      invSearch: '', invTypeFilter: 'ALL',
+      sim: { amount: 2500000, mode: 'exclusive', category: 'PBJT_FNB', applyMeterai: true, paymentMethod: 'QRIS', applyPph23: false, vendorHasNpwp: true },
+      apiTab: 'db', apiCol: 'pos_orders', apiResp: null,
+      // Persisted DB collections
+      properties: [], tax_config: { ...DEFAULT_TAX_CONFIG }, users: [],
+      rooms: [], reservations: [], menu_items: [],
+      pos_orders: [], fnb_invoices: [], ar_ap_ledger: [],
+      inventory: [], purchase_orders: [], banquet_events: [],
+      demo_leads: [], audit_logs: []
+    };
+
+    function createSeedData() {
+      const properties = [
+        { code: 'DHY', name: 'Davpitality Heritage Yogyakarta', address: 'Jl. Malioboro No. 88, Yogyakarta', phone: '(0274) 558-900', npwp: '0123456789542001', tz: 'WIB', scRate: 0.10, pbjtRate: 0.10, hiburanRate: 0.40 },
+        { code: 'DGJ', name: 'Davpitality Grand Thamrin Jakarta', address: 'Jl. M.H. Thamrin Kav. 12, Jakarta Pusat', phone: '(021) 2901-8800', npwp: '0234567890022001', tz: 'WIB', scRate: 0.10, pbjtRate: 0.10, hiburanRate: 0.40 },
+        { code: 'DNB', name: 'Davpitality Nusa Dua Resort Bali', address: 'Kawasan ITDC Lot N-4, Nusa Dua, Bali', phone: '(0361) 778-200', npwp: '0345678901905001', tz: 'WITA', scRate: 0.11, pbjtRate: 0.10, hiburanRate: 0.40 }
+      ];
+      const users = DEMO_ACCOUNTS.map((a, i) => ({ id: 'U-' + (100 + i), ...a, createdAt: nowISO() }));
+
+      const rates = { Superior: 850000, Deluxe: 1250000, 'Executive Suite': 2400000, 'Presidential Suite': 5500000 };
+      const rooms = [];
+      for (let f = 1; f <= 3; f++) {
+        for (let i = 1; i <= 4; i++) {
+          const num = `${f}0${i}`;
+          const type = f === 1 ? 'Superior' : f === 2 ? 'Deluxe' : i <= 3 ? 'Executive Suite' : 'Presidential Suite';
+          rooms.push({ number: num, floor: f, type, rate: rates[type], status: 'VC', guestName: '', attendant: ['Agus','Sari','Dedi','Wati'][(f + i) % 4], note: '' });
+        }
+      }
+      rooms.find(r => r.number === '104').status = 'VD';
+      rooms.find(r => r.number === '204').status = 'VD';
+      rooms.find(r => r.number === '304').status = 'OOO';
+
+      const inHouse = [
+        { id: 'RES-1001', code: 'DVP-88410', guestName: 'Budi Santoso', nik: '3404071208850001', roomNumber: '101', checkIn: '2026-12-20', checkOut: '2026-12-24', channel: 'Direct' },
+        { id: 'RES-1002', code: 'DVP-88411', guestName: 'Kenji Takahashi', nik: 'JP-TK889124', roomNumber: '201', checkIn: '2026-12-21', checkOut: '2026-12-25', channel: 'Corporate' },
+        { id: 'RES-1003', code: 'DVP-88412', guestName: 'Dr. Hendra Wijaya', nik: '3171041502750009', roomNumber: '301', checkIn: '2026-12-21', checkOut: '2026-12-24', channel: 'Traveloka' },
+        { id: 'RES-1004', code: 'DVP-88413', guestName: 'PT Nusantara Mandiri', nik: '0123456789012345', roomNumber: '202', checkIn: '2026-12-20', checkOut: '2026-12-23', channel: 'Corporate' }
+      ];
+      const reservations = inHouse.map(h => {
+        const rm = rooms.find(r => r.number === h.roomNumber);
+        rm.status = 'OC'; rm.guestName = h.guestName;
+        return {
+          ...h, roomType: rm.type, rate: rm.rate, status: 'Checked-In',
+          folioCharges: [
+            { id: `FC-${rm.number}-1`, source: 'ROOM', orderId: '', outlet: 'Front Office', description: `Room Charge (${rm.type}) — Malam 1`, postingDate: h.checkIn, postedBy: 'system', amountGross: Math.round(rm.rate * 1.21), netAmount: rm.rate, taxBreakdown: IDTaxEngine.calculate({ amount: rm.rate, category: 'PBJT_HOTEL', applyMeterai: false }), glAccount: '4010 Pendapatan Kamar', note: '', guestSigned: true }
+          ]
+        };
+      });
+      // Seed one already-posted F&B charge on Room 101 to show live integration
+      const r101 = reservations.find(r => r.roomNumber === '101');
+      const seededFnbCalc = IDTaxEngine.calculate({ amount: 170000, category: 'PBJT_FNB', applyMeterai: false });
+      r101.folioCharges.push({
+        id: 'FC-FNB-1001', source: 'FNB_POS', orderId: 'ORD-2612-006', outlet: 'Restoran',
+        description: 'F&B Order ORD-2612-006 (Nasi Goreng Heritage x1, Soto Ayam x1)',
+        postingDate: '2026-12-22T12:20:00Z', postedBy: 'fb.dina',
+        amountGross: seededFnbCalc.payableTotal, netAmount: seededFnbCalc.base,
+        taxBreakdown: seededFnbCalc, glAccount: '4100 Pendapatan F&B Restoran',
+        note: 'Tamu minta di-charge ke kamar 101', guestSigned: true
+      });
+      reservations.push({
+        id: 'RES-1005', code: 'DVP-88414', guestName: 'Ayu Lestari', nik: '3471025004920003',
+        roomNumber: '102', roomType: 'Superior', rate: 850000, checkIn: '2026-12-22', checkOut: '2026-12-24',
+        channel: 'Direct', status: 'Confirmed', folioCharges: []
+      });
+
+      const menu_items = [
+        { id: 'M01', name: 'Nasi Goreng Heritage', cat: 'Makanan Utama', price: 95000 },
+        { id: 'M02', name: 'Soto Ayam Jogja', cat: 'Makanan Utama', price: 75000 },
+        { id: 'M03', name: 'Beef Tenderloin Steak', cat: 'Makanan Utama', price: 320000 },
+        { id: 'M04', name: 'Iga Bakar Sambal Matah', cat: 'Makanan Utama', price: 185000 },
+        { id: 'M05', name: 'Lumpia Semarang (Isi 4)', cat: 'Hidangan Pembuka', price: 65000 },
+        { id: 'M06', name: 'Caesar Salad Grilled Chicken', cat: 'Hidangan Pembuka', price: 88000 },
+        { id: 'M07', name: 'Es Jeruk Nipis Madu', cat: 'Minuman Non-Alkohol', price: 38000 },
+        { id: 'M08', name: 'Virgin Lychee Mojito', cat: 'Minuman Non-Alkohol', price: 55000 },
+        { id: 'M09', name: 'Kopi Susu Gula Aren', cat: 'Kopi & Teh', price: 42000 },
+        { id: 'M10', name: 'Wedang Uwuh Rempah', cat: 'Kopi & Teh', price: 38000 },
+        { id: 'M11', name: 'Lava Cake & Vanilla Gelato', cat: 'Dessert', price: 78000 },
+        { id: 'M12', name: 'Signature Lounge Platter', cat: 'Lounge/Bar', price: 450000 },
+        { id: 'M13', name: 'Private Dining Package (10 Pax)', cat: 'Makanan Utama', price: 4800000 }
+      ];
+
+      // Pre-seed realistic orders across ALL statuses (including 2 DISAJIKAN ready to test!)
+      const mkOrd = (id, outlet, orderType, tableOrRoom, linkedResId, linkedRoom, status, items, extra = {}) => {
+        const sub = items.reduce((s, i) => s + i.price * i.qty, 0);
+        const tax = IDTaxEngine.calculate({ amount: sub, category: 'PBJT_FNB', applyMeterai: true });
+        return {
+          id, outlet, orderType, tableOrRoom,
+          linkedReservationId: linkedResId || '', linkedRoomNumber: linkedRoom || '',
+          status, items, subtotal: sub, totalEst: tax.exactTotal,
+          createdAt: new Date(Date.now() - 25 * 60000).toISOString(),
+          createdBy: 'fb.dina',
+          servedAt: ['DISAJIKAN','POSTED_TO_FOLIO','INVOICED'].includes(status) ? new Date(Date.now() - 8 * 60000).toISOString() : '',
+          servedBy: ['DISAJIKAN','POSTED_TO_FOLIO','INVOICED'].includes(status) ? 'fb.dina' : '',
+          ...extra
+        };
+      };
+
+      const pos_orders = [
+        mkOrd('ORD-2612-001', 'Restoran', 'Dine-In / Meja', 'Meja 04', '', '', 'BARU',
+          [{ id: 'M01', name: 'Nasi Goreng Heritage', qty: 2, price: 95000, note: 'Tanpa pedas' }, { id: 'M09', name: 'Kopi Susu Gula Aren', qty: 2, price: 42000, note: 'Es sedikit' }]),
+        mkOrd('ORD-2612-002', 'Restoran', 'Dine-In / Meja', 'Meja 07', '', '', 'DIPROSES',
+          [{ id: 'M03', name: 'Beef Tenderloin Steak', qty: 2, price: 320000, note: 'Medium well' }, { id: 'M06', name: 'Caesar Salad Grilled Chicken', qty: 1, price: 88000, note: '' }]),
+        mkOrd('ORD-2612-003', 'Bar & Lounge', 'Dine-In / Meja', 'Meja 12', '', '', 'SIAP',
+          [{ id: 'M12', name: 'Signature Lounge Platter', qty: 1, price: 450000, note: '' }, { id: 'M08', name: 'Virgin Lychee Mojito', qty: 2, price: 55000, note: 'Tanpa es' }]),
+        // 2 DISAJIKAN orders ready immediately for Folio & Invoice (> Rp 5jt demo for Bea Meterai!)
+        mkOrd('ORD-2612-004', 'Room Service', 'Room Service', 'Kamar 201', 'RES-1002', '201', 'DISAJIKAN',
+          [{ id: 'M04', name: 'Iga Bakar Sambal Matah', qty: 2, price: 185000, note: 'Sambal dipisah' }, { id: 'M10', name: 'Wedang Uwuh Rempah', qty: 2, price: 38000, note: 'Hangat' }]),
+        mkOrd('ORD-2612-005', 'Restoran', 'Dine-In / Meja', 'Meja 02', '', '', 'DISAJIKAN',
+          [{ id: 'M13', name: 'Private Dining Package (10 Pax)', qty: 1, price: 4800000, note: 'Corporate dinner' }, { id: 'M07', name: 'Es Jeruk Nipis Madu', qty: 10, price: 38000, note: '' }]),
+        mkOrd('ORD-2612-006', 'Restoran', 'Dine-In / Meja', 'Meja 01', 'RES-1001', '101', 'POSTED_TO_FOLIO',
+          [{ id: 'M01', name: 'Nasi Goreng Heritage', qty: 1, price: 95000, note: '' }, { id: 'M02', name: 'Soto Ayam Jogja', qty: 1, price: 75000, note: '' }],
+          { folioRef: 'FC-FNB-1001', postedAt: '2026-12-22T12:20:00Z', postedBy: 'fb.dina' }),
+        mkOrd('ORD-2612-007', 'Bar & Lounge', 'Take Away / Walk-In', 'Walk-In', '', '', 'INVOICED',
+          [{ id: 'M12', name: 'Signature Lounge Platter', qty: 1, price: 450000, note: '' }, { id: 'M11', name: 'Lava Cake & Vanilla Gelato', qty: 2, price: 78000, note: '' }],
+          { invoiceId: 'INVF-0001', invoiceNo: 'INV-FNB/2026/12/0001' })
+      ];
+
+      const inv7Calc = IDTaxEngine.calculate({ amount: 606000, category: 'PBJT_FNB', paymentMethod: 'QRIS', applyMeterai: true });
+      const fnb_invoices = [{
+        id: 'INVF-0001', invoiceNo: 'INV-FNB/2026/12/0001', orderId: 'ORD-2612-007',
+        outlet: 'Bar & Lounge', tableOrRoom: 'Walk-In',
+        customerType: 'INDIVIDUAL', customerName: 'Tamu Walk-In (Raka Pratama)', companyAddress: '', npwp: '',
+        paymentMethod: 'QRIS', paymentStatus: 'LUNAS', refNo: 'QR-998812',
+        items: pos_orders.find(o => o.id === 'ORD-2612-007').items,
+        subtotal: inv7Calc.base, sc: inv7Calc.sc, dpp: inv7Calc.dpp, pbjt: inv7Calc.pbjt,
+        beaMeterai: inv7Calc.beaMeterai, cashRounding: 0, qrisMdr: inv7Calc.qrisMdr,
+        totalAmount: inv7Calc.payableTotal, terbilang: inv7Calc.terbilang,
+        tendered: inv7Calc.payableTotal, change: 0,
+        createdAt: '2026-12-22T11:45:00Z', createdBy: 'fb.dina'
+      }];
+
+      const ar_ap_ledger = [
+        { id: 'GL-1001', date: '2026-12-22', ref: 'INV-FNB/2026/12/0001', coa: '1105', account: 'Kas / QRIS Settlement', debit: inv7Calc.payableTotal, credit: 0, desc: 'Pelunasan Invoice F&B Walk-In' },
+        { id: 'GL-1002', date: '2026-12-22', ref: 'INV-FNB/2026/12/0001', coa: '4120', account: 'Pendapatan Bar & Lounge', debit: 0, credit: inv7Calc.base, desc: 'Nett F&B Revenue' },
+        { id: 'GL-1003', date: '2026-12-22', ref: 'INV-FNB/2026/12/0001', coa: '2130', account: 'Hutang Uang Servis', debit: 0, credit: inv7Calc.sc, desc: 'Permenaker 7/2016' },
+        { id: 'GL-1004', date: '2026-12-22', ref: 'INV-FNB/2026/12/0001', coa: '2120', account: 'Hutang PBJT Mamin', debit: 0, credit: inv7Calc.pbjt, desc: 'UU HKPD 1/2022' }
+      ];
+
+      const inventory = [
+        { id: 'INV-1', sku: 'FB-MEAT-01', name: 'Beef Tenderloin Import', cat: 'F&B Raw', stock: 5, par: 15, unit: 'kg', price: 265000 },
+        { id: 'INV-2', sku: 'HK-AMN-01', name: 'Dental Kit Eco', cat: 'Amenities', stock: 45, par: 150, unit: 'pcs', price: 6500 },
+        { id: 'INV-3', sku: 'FB-COF-01', name: 'Biji Kopi Arabika 1kg', cat: 'F&B Raw', stock: 12, par: 10, unit: 'pack', price: 185000 },
+        { id: 'INV-4', sku: 'HK-LIN-01', name: 'Bath Towel 550gsm', cat: 'Linen', stock: 88, par: 80, unit: 'pcs', price: 92000 }
+      ];
+      const purchase_orders = [
+        { id: 'PO-1', ref: 'PO-2612-001', supplier: 'PT Boga Prima', hasNpwp: true, item: 'Beef Tenderloin Import', qty: 10, unitPrice: 265000, status: 'Ordered' }
+      ];
+      const banquet_events = [
+        { id: 'BEO-1', ref: 'BEO-2612-001', name: 'Rakernas PT Nusantara Mandiri', venue: 'Grand Ballroom', date: '2026-12-28', pax: 120, rate: 450000, status: 'Confirmed' }
+      ];
+      const audit_logs = [
+        { id: 'AUD-1', ts: nowISO(), actor: 'system', action: 'SEED_V4', status: '200', detail: 'Initialized Davpitality v3.1 DB (davpitality_db_v4) with 7 F&B orders across all statuses' }
+      ];
+
+      return {
+        properties, tax_config: { ...DEFAULT_TAX_CONFIG }, users,
+        rooms, reservations, menu_items,
+        pos_orders, fnb_invoices, ar_ap_ledger,
+        inventory, purchase_orders, banquet_events, demo_leads: [], audit_logs
+      };
+    }
+
+    const DB_COLS = ['properties','tax_config','users','rooms','reservations','menu_items','pos_orders','fnb_invoices','ar_ap_ledger','inventory','purchase_orders','banquet_events','demo_leads','audit_logs'];
+
+    function saveDB() {
+      const snap = { bizDate: state.bizDate, activeProperty: state.activeProperty, lastNightAuditDate: state.lastNightAuditDate };
+      DB_COLS.forEach(c => { snap[c] = state[c]; });
+      try { localStorage.setItem(DB_KEY, JSON.stringify(snap)); } catch (_) {}
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.pos_orders)) {
+            DB_COLS.forEach(c => { if (parsed[c] !== undefined) state[c] = parsed[c]; });
+            if (parsed.bizDate) state.bizDate = parsed.bizDate;
+            if (parsed.activeProperty) state.activeProperty = parsed.activeProperty;
+            if (parsed.lastNightAuditDate) state.lastNightAuditDate = parsed.lastNightAuditDate;
+            IDTaxEngine.setConfig(state.tax_config);
+            return;
+          }
+        }
+      } catch (_) {}
+      const seed = createSeedData();
+      DB_COLS.forEach(c => { state[c] = seed[c]; });
+      IDTaxEngine.setConfig(state.tax_config);
+      saveDB();
+    }
+
+    /* =========================================================================
+       5. DavpitalityAPI SERVICE LAYER
+       ========================================================================= */
+    function logAudit(action, detail, status = '200', actor = null) {
+      state.audit_logs.unshift({ id: 'AUD-' + Date.now() + '-' + Math.floor(Math.random() * 999), ts: nowISO(), actor: actor || state.currentUser?.username || 'system', action, status, detail });
+      if (state.audit_logs.length > 250) state.audit_logs.pop();
+    }
+
+    window.DavpitalityAPI = {
+      call(method, endpoint, handler, requiredRoles = null, auditAction = '') {
+        const t0 = performance.now();
+        let status = method === 'POST' ? 201 : 200;
+        let data = null;
+        if (requiredRoles && (!state.currentUser || !requiredRoles.includes(state.currentUser.role))) {
+          status = 403; data = { error: 'Forbidden — RBAC denied' };
+          logAudit('ACCESS_DENIED', `${state.currentUser?.username || 'anon'} → ${endpoint}`, '403');
+        } else {
+          try { data = handler(); } catch (err) { status = 400; data = { error: err.message }; }
+        }
+        const latencyMs = Math.max(1, Math.round(performance.now() - t0));
+        state.apiLogs.unshift({ ts: nowISO(), method, endpoint, status, latencyMs, actor: state.currentUser?.username || 'system' });
+        if (state.apiLogs.length > 80) state.apiLogs.pop();
+        if (auditAction && status < 400) logAudit(auditAction, `${method} ${endpoint}`, String(status));
+        saveDB();
+        renderApiDrawer();
+        return { status, latencyMs, data };
+      },
+      post(endpoint, payload) {
+        if (/^pos\/orders\/[^/]+\/post-to-folio$/.test(endpoint)) {
+          const orderId = endpoint.split('/')[2];
+          return this.call('POST', `/api/v3.1/${endpoint}`, () => executePostToFolio(orderId, payload), ['fb_pos','fo','general_manager','it_officer'], 'FNB_POSTED_TO_FOLIO');
+        }
+        if (/^pos\/orders\/[^/]+\/create-invoice$/.test(endpoint)) {
+          const orderId = endpoint.split('/')[2];
+          return this.call('POST', `/api/v3.1/${endpoint}`, () => executeCreateInvoice(orderId, payload), ['fb_pos','fo','general_manager','it_officer'], 'FNB_INVOICE_CREATED');
+        }
+        return this.call('POST', `/api/v3.1/${endpoint}`, () => ({ ok: true, echo: payload }));
+      }
+    };
+
+    /* =========================================================================
+       6. UI UTILITIES (TOAST, MODALS, DRAWERS, CSV)
+       ========================================================================= */
+    function toast(title, msg, type = 'info') {
+      const stack = document.getElementById('toastStack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = `toast-item ${type}`;
+      el.innerHTML = `<div><div class="font-bold">${esc(title)}</div><div class="text-[11px] text-[var(--text-secondary)] mt-0.5">${esc(msg)}</div></div><button type="button" onclick="this.parentElement.remove()" class="text-[var(--text-muted)] px-1">✕</button>`;
+      stack.prepend(el);
+      setTimeout(() => el.remove(), 4200);
+    }
+    function openModal(html, maxW = '700px') {
+      const box = document.getElementById('modalBox'); box.style.maxWidth = maxW; box.innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+    function openNamedModal(id, html) {
+      const box = document.getElementById(id === 'modal-fnb-folio' ? 'modalFnbFolioBox' : id === 'modal-fnb-invoice' ? 'modalFnbInvoiceBox' : 'modalPrintInvoiceBox');
+      box.innerHTML = html;
+      document.getElementById(id).classList.add('open');
+    }
+    function closeNamedModal(id) { document.getElementById(id)?.classList.remove('open'); }
+    function closeAllDrawers() {
+      ['drawerBackdrop','folioDrawer','orderDetailDrawer','notifDrawer'].forEach(id => document.getElementById(id)?.classList.remove('open'));
+    }
+    function exportCSV(filename, rows) {
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = filename; a.click();
+      toast('CSV Diekspor', filename, 'success');
+    }
+    const activeProp = () => state.properties.find(p => p.code === state.activeProperty) || state.properties[0];
+
+    function pageHeader(title, subtitle, actions = '') {
+      const p = activeProp();
+      return `<div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[var(--border)]">
+        <div>
+          <div class="text-[11px] font-medium text-[var(--text-muted)]">${esc(p.name)} &bull; ${esc(p.tz)}</div>
+          <h1 class="text-lg font-bold tracking-tight">${esc(title)}</h1>
+          ${subtitle ? `<div class="text-xs text-[var(--text-secondary)] mt-0.5">${esc(subtitle)}</div>` : ''}
+        </div>
+        <div class="flex flex-wrap items-center gap-2">${actions}</div>
+      </div>`;
+    }
+
+    function roomBadge(st) {
+      const m = { VC:['b-success','VC Clean'], VD:['b-warning','VD Dirty'], OC:['b-info','OC Occupied'], OOO:['b-danger','OOO Maint.'] };
+      const [c, t] = m[st] || ['b-neutral', st];
+      return `<span class="badge ${c}">${t}</span>`;
+    }
+
+    function orderStatusLabel(st) {
+      const m = { BARU:['b-info','BARU'], DIPROSES:['b-warning','DIPROSES'], SIAP:['b-warning','SIAP'], DISAJIKAN:['b-success','DISAJIKAN'], POSTED_TO_FOLIO:['b-info','MASUK FOLIO'], INVOICED:['b-success','INVOICE TERBIT'], BATAL:['b-danger','BATAL'] };
+      const [c, t] = m[st] || ['b-neutral', st];
+      return `<span class="badge ${c}">${t}</span>`;
+    }
+
+    /* =========================================================================
+       7. AUTHENTICATION GATE
+       ========================================================================= */
+    function switchAuthTab(tab) {
+      state.authTab = tab; state.authMsg = null;
+      document.getElementById('authTabSignIn').className = `py-3 border-b-2 ${tab === 'signin' ? 'border-[#1D4ED8] text-[#1D4ED8] bg-[var(--bg-surface)]' : 'border-transparent text-[var(--text-muted)]'}`;
+      document.getElementById('authTabRegister').className = `py-3 border-b-2 ${tab === 'register' ? 'border-[#1D4ED8] text-[#1D4ED8] bg-[var(--bg-surface)]' : 'border-transparent text-[var(--text-muted)]'}`;
+      renderAuthGate();
+    }
+    function quickFillLogin(u, p) {
+      const ui = document.getElementById('loginUser'), pi = document.getElementById('loginPass');
+      if (ui && pi) { ui.value = u; pi.value = p; toast('Form Terisi', `Klik "Masuk" untuk login sebagai ${u}.`, 'info'); }
+    }
+    function renderAuthGate() {
+      const body = document.getElementById('authBody');
+      const alertHtml = state.authMsg ? `<div class="mb-3 p-2.5 rounded border text-xs ${
+        state.authMsg.type === 'error' ? 'bg-red-50 border-red-300 text-red-800 dark:bg-red-950/40 dark:border-red-800 dark:text-red-200'
+        : state.authMsg.type === 'warning' ? 'bg-amber-50 border-amber-300 text-amber-800 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200'
+        : 'bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200'
+      }">${esc(state.authMsg.text)}</div>` : '';
+
+      if (state.authTab === 'signin') {
+        body.innerHTML = `${alertHtml}
+          <form onsubmit="handleLogin(event)" class="space-y-3 text-xs">
+            <div><label class="font-semibold block mb-1">Username atau Email</label><input id="loginUser" required placeholder="fb.dina atau it.officer@davpitality.id" class="erp-input w-full" /></div>
+            <div><label class="font-semibold block mb-1">Kata Sandi</label><input id="loginPass" type="password" required placeholder="Masukkan kata sandi" class="erp-input w-full" /></div>
+            <button type="submit" class="btn btn-primary w-full !py-2.5">Masuk</button>
+          </form>
+          <details class="mt-4 border border-[var(--border-hairline)] rounded bg-[var(--bg-subtle)]">
+            <summary class="cursor-pointer px-3 py-2 text-[11.5px] font-semibold text-[#1D4ED8] select-none">Akun Demo (Lingkungan Simulasi)</summary>
+            <div class="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)] bg-[var(--bg-surface)] max-h-60 overflow-y-auto text-[11px]">
+              ${DEMO_ACCOUNTS.map(a => `<div class="p-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap"><span class="badge ${ROLE_META[a.role].badge}">${ROLE_META[a.role].label}</span>${a.status === 'PENDING_IT_APPROVAL' ? '<span class="badge b-warning">Pending IT</span>' : ''}</div>
+                  <div class="font-mono text-[10.5px] text-[var(--text-secondary)] truncate mt-0.5">${esc(a.username)} &bull; ${esc(a.password)}</div>
+                </div>
+                <button type="button" onclick="quickFillLogin('${a.username}','${a.password}')" class="btn btn-secondary btn-sm shrink-0">Isi Cepat</button>
+              </div>`).join('')}
+            </div>
+          </details>`;
+      } else {
+        body.innerHTML = `${alertHtml}
+          <form onsubmit="handleRegister(event)" class="space-y-2.5 text-xs">
+            <div><label class="font-semibold block mb-1">Nama Lengkap *</label><input id="regName" required class="erp-input w-full" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="font-semibold block mb-1">Username *</label><input id="regUser" required placeholder="fb.andi" class="erp-input w-full font-mono" /></div>
+              <div><label class="font-semibold block mb-1">Email *</label><input id="regEmail" type="email" required placeholder="andi@davpitality.id" class="erp-input w-full" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="font-semibold block mb-1">Kata Sandi *</label><input id="regPass" type="password" required minlength="6" class="erp-input w-full" /></div>
+              <div><label class="font-semibold block mb-1">Peran</label><select id="regRole" class="erp-input w-full"><option value="fo">Front Office</option><option value="fb_pos">F&amp;B / POS</option><option value="hk">Housekeeping</option></select></div>
+            </div>
+            <div class="p-2.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[11px] text-[var(--text-secondary)]">Akun baru otomatis berstatus <strong>PENDING_IT_APPROVAL</strong> sampai disetujui oleh <strong>IT Officer</strong>.</div>
+            <button type="submit" class="btn btn-primary w-full !py-2.5">Kirim Pendaftaran</button>
+          </form>`;
+      }
+    }
+    function handleLogin(e) {
+      e.preventDefault();
+      const login = document.getElementById('loginUser').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const u = state.users.find(x => x.username.toLowerCase() === login || x.email.toLowerCase() === login);
+      if (!u || u.password !== pass) { logAudit('LOGIN_FAILED', `Failed login: ${login}`, '401', login); saveDB(); state.authMsg = { type: 'error', text: 'Username/email atau kata sandi salah.' }; renderAuthGate(); return; }
+      if (u.status === 'PENDING_IT_APPROVAL') { state.authMsg = { type: 'warning', text: 'Akun menunggu persetujuan & registrasi oleh IT Officer.' }; renderAuthGate(); return; }
+      if (u.status !== 'ACTIVE') { state.authMsg = { type: 'error', text: 'Akun dinonaktifkan. Hubungi IT Officer.' }; renderAuthGate(); return; }
+      state.currentUser = u; localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: u.id }));
+      logAudit('LOGIN_SUCCESS', `${u.username} (${ROLE_META[u.role].label}) logged in`); saveDB(); enterApp();
+    }
+    function handleRegister(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('regName').value.trim();
+      const username = document.getElementById('regUser').value.trim().toLowerCase();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPass').value;
+      const role = document.getElementById('regRole').value;
+      if (state.users.some(u => u.username.toLowerCase() === username || u.email.toLowerCase() === email)) { state.authMsg = { type: 'error', text: 'Username atau email sudah terdaftar.' }; renderAuthGate(); return; }
+      state.users.unshift({ id: 'U-' + Date.now(), username, email, password, fullName, role, status: 'PENDING_IT_APPROVAL', createdAt: nowISO() });
+      logAudit('REGISTER_PENDING', `${username} awaiting IT approval`, '201', username); saveDB();
+      state.authMsg = { type: 'success', text: 'Pendaftaran terkirim! Status: PENDING_IT_APPROVAL.' }; renderAuthGate();
+    }
+    function handleLogout() {
+      if (state.currentUser) logAudit('LOGOUT', `${state.currentUser.username} logged out`);
+      state.currentUser = null; localStorage.removeItem(SESSION_KEY);
+      document.getElementById('apiDrawer').classList.remove('open'); closeAllDrawers();
+      document.getElementById('app-shell').style.display = 'none';
+      document.getElementById('auth-gate').style.display = 'flex';
+      state.authTab = 'signin'; state.authMsg = null; saveDB(); renderAuthGate();
+    }
+
+    /* =========================================================================
+       8. WORKSPACE SHELL & CHROME
+       ========================================================================= */
+    function enterApp() {
+      document.getElementById('auth-gate').style.display = 'none';
+      document.getElementById('app-shell').style.display = 'block';
+      document.getElementById('btnSidebarToggle').innerHTML = ico('menu', 18);
+      document.getElementById('icoSearchHdr').innerHTML = ico('search', 14);
+      document.getElementById('icoBellHdr').innerHTML = ico('bell', 16);
+      document.getElementById('hdrApiBtn').innerHTML = ico('terminal', 16);
+      state.view = ROLE_META[state.currentUser.role].landing;
+      updateChrome(); renderSidebar(); renderView();
+    }
+    function updateChrome() {
+      if (!state.currentUser) return;
+      const u = state.currentUser;
+      document.getElementById('hdrProperty').innerHTML = state.properties.map(x => `<option value="${x.code}" ${x.code === state.activeProperty ? 'selected' : ''}>${esc(x.name)} (${x.tz})</option>`).join('');
+      document.getElementById('hdrBizDate').textContent = `Biz Date: ${fmtDate(state.bizDate)}`;
+      document.getElementById('hdrAvatar').textContent = u.fullName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('hdrName').textContent = u.fullName;
+      document.getElementById('hdrRole').textContent = ROLE_META[u.role].label;
+      document.getElementById('ppName').textContent = u.fullName;
+      document.getElementById('ppEmail').textContent = u.email;
+      document.getElementById('ppRole').innerHTML = `<span class="badge ${ROLE_META[u.role].badge}">${ROLE_META[u.role].label}</span>`;
+      document.getElementById('hdrApiBtn').classList.toggle('hidden', u.role !== 'it_officer');
+      const alerts = getAlerts();
+      const dot = document.getElementById('notifDot'); dot.textContent = alerts.length; dot.classList.toggle('hidden', alerts.length === 0);
+      updateClock();
+    }
+    function updateClock() {
+      const el = document.getElementById('hdrClock'); if (!el || !state.currentUser) return;
+      const p = activeProp(), d = new Date(), loc = new Date(d.getTime() + d.getTimezoneOffset() * 60000 + (p.tz === 'WITA' ? 8 : 7) * 3600000);
+      el.textContent = `${String(loc.getHours()).padStart(2,'0')}:${String(loc.getMinutes()).padStart(2,'0')}:${String(loc.getSeconds()).padStart(2,'0')} ${p.tz}`;
+    }
+    function switchProperty(code) {
+      const p = state.properties.find(x => x.code === code); if (!p) return;
+      state.activeProperty = code;
+      state.tax_config.serviceChargeRate = p.scRate; state.tax_config.pbjtHotelRate = p.pbjtRate; state.tax_config.pbjtFnbRate = p.pbjtRate; state.tax_config.pbjtHiburanKhususRate = p.hiburanRate;
+      IDTaxEngine.setConfig(state.tax_config); saveDB(); updateChrome(); renderView();
+      toast('Properti Aktif', `${p.name} (${p.tz})`, 'info');
+    }
+    function getAlerts() {
+      const a = [];
+      const served = state.pos_orders.filter(o => o.status === 'DISAJIKAN').length;
+      if (served > 0) a.push({ title: `${served} Order F&B Disajikan Belum Billed`, desc: 'Siap ditambah ke Folio atau dibuatkan Invoice.' });
+      if (state.currentUser?.role === 'it_officer') {
+        const p = state.users.filter(u => u.status === 'PENDING_IT_APPROVAL').length;
+        if (p > 0) a.push({ title: `${p} Akun Menunggu Approval IT`, desc: 'Buka IT User & RBAC.' });
+      }
+      return a;
+    }
+    function toggleNotifPopover() {
+      closeAllDrawers();
+      document.getElementById('notifDrawer').innerHTML = `<div class="px-4 py-3 bg-[#0F2942] text-white flex justify-between items-center"><div class="font-bold text-sm">Notifikasi</div><button type="button" onclick="closeAllDrawers()" class="text-white text-lg">✕</button></div><div class="divide-y divide-[var(--border-hairline)] text-xs">${getAlerts().map(x => `<div class="p-3.5"><div class="font-bold">${esc(x.title)}</div><div class="text-[var(--text-secondary)] mt-0.5">${esc(x.desc)}</div></div>`).join('') || '<div class="p-6 text-center text-[var(--text-muted)]">Tidak ada notifikasi.</div>'}</div>`;
+      document.getElementById('drawerBackdrop').classList.add('open'); document.getElementById('notifDrawer').classList.add('open');
+    }
+    function toggleTheme() {
+      const n = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', n); localStorage.setItem(THEME_KEY, n);
+      if (state.view === 'dashboard') setTimeout(renderDashboardCharts, 30);
+    }
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar'), main = document.getElementById('mainContent');
+      if (window.innerWidth <= 1024) sb.classList.toggle('mobile-open'); else { sb.classList.toggle('collapsed'); main.classList.toggle('sidebar-collapsed'); }
+    }
+    function toggleApiDrawer() { if (state.currentUser?.role !== 'it_officer') return; document.getElementById('apiDrawer').classList.toggle('open'); renderApiDrawer(); }
+    function renderApiDrawer() {
+      const el = document.getElementById('apiDrawerBody'); if (!el) return;
+      el.innerHTML = state.apiLogs.map(l => `<tr><td>${esc(l.ts.slice(11,19))}</td><td><span class="badge ${l.method==='GET'?'b-info':'b-warning'}">${l.method}</span></td><td>${esc(l.endpoint)}</td><td><span class="badge ${l.status<400?'b-success':'b-danger'}">${l.status}</span></td><td>${l.latencyMs} ms</td><td>${esc(l.actor)}</td></tr>`).join('') || '<tr><td colspan="6" class="text-center py-4 text-[var(--text-muted)]">Belum ada aktivitas API.</td></tr>';
+    }
+    function renderSidebar() {
+      const role = state.currentUser.role;
+      const groups = ['Utama','Operasional','Keuangan & Audit','Sistem & IT'];
+      const pend = state.users.filter(u => u.status === 'PENDING_IT_APPROVAL').length;
+      const served = state.pos_orders.filter(o => o.status === 'DISAJIKAN').length;
+      let html = '';
+      groups.forEach(g => {
+        const items = MODULES.filter(m => m.group === g && hasAccess(role, m.id));
+        if (!items.length) return;
+        html += `<div class="nav-group">${g}</div>`;
+        items.forEach(m => {
+          const b = m.id === 'it_rbac' && pend > 0 ? `<span class="nav-badge ml-auto px-1.5 py-0.5 rounded bg-amber-400 text-slate-900 font-bold text-[10px]">${pend}</span>`
+            : m.id === 'fnb_pos' && served > 0 ? `<span class="nav-badge ml-auto px-1.5 py-0.5 rounded bg-emerald-400 text-slate-900 font-bold text-[10px]">${served}</span>` : '';
+          html += `<button type="button" class="nav-item ${state.view === m.id ? 'active' : ''}" onclick="navigate('${m.id}')">${ico(m.icon, 16)}<span class="nav-label truncate">${esc(m.label)}</span>${b}</button>`;
+        });
+      });
+      document.getElementById('sidebar').innerHTML = html;
+    }
+    function navigate(route) {
+      if (!state.currentUser) return;
+      if (!hasAccess(state.currentUser.role, route)) {
+        logAudit('ACCESS_DENIED', `Unauthorized route: ${route}`, '403'); saveDB();
+        toast('Akses Ditolak', 'Anda tidak memiliki izin membuka modul ini.', 'error');
+        state.view = ROLE_META[state.currentUser.role].landing;
+      } else state.view = route;
+      if (window.innerWidth <= 1024) document.getElementById('sidebar').classList.remove('mobile-open');
+      renderSidebar(); renderView();
+    }
+    function navigateToDefault() { navigate(ROLE_META[state.currentUser.role].landing); }
+
+    function openCommandPalette() {
+      if (!state.currentUser) return;
+      openModal(`<div class="p-3 border-b border-[var(--border)] flex items-center gap-2">${ico('search',16)}<input id="cmdQ" oninput="filterCmd(this.value)" placeholder="Cari modul, order F&B, kamar..." class="w-full bg-transparent outline-none text-sm" /><kbd class="font-mono text-[10px] px-1.5 py-0.5 border border-[var(--border)] rounded">Esc</kbd></div><div id="cmdRes" class="max-h-72 overflow-y-auto divide-y divide-[var(--border-hairline)] text-xs"></div>`, '520px');
+      filterCmd(''); setTimeout(() => document.getElementById('cmdQ')?.focus(), 20);
+    }
+    function filterCmd(q) {
+      const term = (q || '').toLowerCase(), role = state.currentUser.role, out = [];
+      MODULES.filter(m => hasAccess(role, m.id) && m.label.toLowerCase().includes(term)).forEach(m => out.push({ label: m.label, tag: 'Modul', fn: `closeModal();navigate('${m.id}')` }));
+      if (hasAccess(role, 'fnb_pos')) state.pos_orders.filter(o => o.id.toLowerCase().includes(term) || o.tableOrRoom.toLowerCase().includes(term)).slice(0,5).forEach(o => out.push({ label: `${o.id} — ${o.tableOrRoom} (${o.status})`, tag: 'F&B Order', fn: `closeModal();state.fnbTab='kot';navigate('fnb_pos');openOrderDetailDrawer('${o.id}')` }));
+      document.getElementById('cmdRes').innerHTML = out.map(o => `<button type="button" onclick="${o.fn}" class="w-full px-4 py-2.5 text-left hover:bg-[var(--bg-hover)] flex justify-between items-center"><span class="font-semibold">${esc(o.label)}</span><span class="badge b-neutral">${o.tag}</span></button>`).join('') || '<div class="p-5 text-center text-[var(--text-muted)]">Tidak ada hasil.</div>';
+    }
+
+    /* =========================================================================
+       9. VIEW DISPATCHER
+       ========================================================================= */
+    function renderView() {
+      const r = document.getElementById('viewRoot');
+      switch (state.view) {
+        case 'dashboard': r.innerHTML = viewDashboard(); setTimeout(renderDashboardCharts, 25); break;
+        case 'tax_rules': r.innerHTML = viewTaxRules(); break;
+        case 'portal': r.innerHTML = viewPortal(); break;
+        case 'front_office': r.innerHTML = viewFrontOffice(); break;
+        case 'reservations': r.innerHTML = viewReservations(); break;
+        case 'housekeeping': r.innerHTML = viewHousekeeping(); break;
+        case 'fnb_pos': r.innerHTML = viewFnbPos(); break;
+        case 'ilogistic': r.innerHTML = viewILogistic(); break;
+        case 'back_office': r.innerHTML = viewBackOffice(); break;
+        case 'banquet_golf': r.innerHTML = viewBanquetGolf(); break;
+        case 'night_audit': r.innerHTML = viewNightAudit(); break;
+        case 'api_studio': r.innerHTML = viewApiStudio(); break;
+        case 'it_rbac': r.innerHTML = viewItRbac(); break;
+      }
+    }
+
+    /* =========================================================================
+       CORE UPGRADE (v3.1) — MODULE F&B / POS & KOT (3 TABS + FOLIO & INVOICE)
+       ========================================================================= */
+    function viewFnbPos() {
+      const servedCount = state.pos_orders.filter(o => o.status === 'DISAJIKAN').length;
+      const totalDocs = state.fnb_invoices.length + state.pos_orders.filter(o => o.status === 'POSTED_TO_FOLIO').length;
+      return `
+        ${pageHeader('F&B / POS & KOT', 'Siklus lengkap: Kasir → Dapur (KOT) → DISAJIKAN → Tambah ke Folio / Buat Invoice Resmi')}
+        <div class="tab-bar">
+          <button type="button" onclick="state.fnbTab='kasir';renderView()" class="tab-btn ${state.fnbTab==='kasir'?'active':''}">1. Kasir POS</button>
+          <button type="button" onclick="state.fnbTab='kot';renderView()" class="tab-btn ${state.fnbTab==='kot'?'active':''}">2. Antrean KOT &amp; Penyajian ${servedCount ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px]">${servedCount} Siap Bill</span>` : ''}</button>
+          <button type="button" onclick="state.fnbTab='invoices';renderView()" class="tab-btn ${state.fnbTab==='invoices'?'active':''}">3. Daftar Invoice F&amp;B (${totalDocs})</button>
+        </div>
+        ${state.fnbTab === 'kasir' ? renderFnbKasir() : state.fnbTab === 'kot' ? renderFnbKot() : renderFnbInvoices()}`;
+    }
+
+    function renderFnbKasir() {
+      const showTax = canViewTaxAndSums();
+      const inHouse = state.reservations.filter(r => r.status === 'Checked-In');
+      const sub = state.posCart.reduce((s, c) => s + c.price * c.qty, 0);
+      const calc = IDTaxEngine.calculate({ amount: sub, category: 'PBJT_FNB', applyMeterai: true });
+      const cats = ['ALL','Makanan Utama','Hidangan Pembuka','Minuman Non-Alkohol','Kopi & Teh','Dessert','Lounge/Bar'];
+      const menu = state.menu_items.filter(m => (state.posCat === 'ALL' || m.cat === state.posCat) && m.name.toLowerCase().includes(state.posSearch.toLowerCase()));
+      const tables = Array.from({ length: 16 }, (_, i) => `Meja ${String(i + 1).padStart(2, '0')}`);
+
+      return `<div class="grid lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="erp-card p-3 grid sm:grid-cols-3 gap-2 text-xs">
+            <div><label class="text-[10.5px] font-semibold text-[var(--text-muted)] block mb-1">Outlet</label>
+              <select onchange="state.posOutlet=this.value;renderView()" class="erp-input w-full"><option ${state.posOutlet==='Restoran'?'selected':''}>Restoran</option><option ${state.posOutlet==='Room Service'?'selected':''}>Room Service</option><option ${state.posOutlet==='Bar & Lounge'?'selected':''}>Bar &amp; Lounge</option></select>
+            </div>
+            <div><label class="text-[10.5px] font-semibold text-[var(--text-muted)] block mb-1">Tipe Order</label>
+              <select onchange="state.posOrderType=this.value;renderView()" class="erp-input w-full"><option ${state.posOrderType==='Dine-In / Meja'?'selected':''}>Dine-In / Meja</option><option ${state.posOrderType==='Room Service'?'selected':''}>Room Service</option><option ${state.posOrderType==='Take Away / Walk-In'?'selected':''}>Take Away / Walk-In</option></select>
+            </div>
+            <div><label class="text-[10.5px] font-semibold text-[var(--text-muted)] block mb-1">${state.posOrderType==='Room Service'?'Kamar Tamu In-House':'Nomor Meja'}</label>
+              ${state.posOrderType === 'Room Service'
+                ? `<select onchange="state.posRoomTarget=this.value" class="erp-input w-full"><option value="">— Pilih Kamar —</option>${inHouse.map(r => `<option value="${r.id}" ${state.posRoomTarget===r.id?'selected':''}>Kamar ${r.roomNumber} — ${esc(r.guestName)}</option>`).join('')}</select>`
+                : state.posOrderType === 'Take Away / Walk-In'
+                ? `<input value="Walk-In" disabled class="erp-input w-full opacity-70" />`
+                : `<select onchange="state.posTable=this.value" class="erp-input w-full">${tables.map(t => `<option ${state.posTable===t?'selected':''}>${t}</option>`).join('')}</select>`}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <input value="${esc(state.posSearch)}" oninput="state.posSearch=this.value;renderView()" placeholder="Cari menu..." class="erp-input w-44" />
+            ${cats.map(c => `<button type="button" onclick="state.posCat='${c}';renderView()" class="btn btn-sm ${state.posCat===c?'btn-primary':'btn-secondary'}">${c==='ALL'?'Semua':c}</button>`).join('')}
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${menu.map(m => `<div class="erp-card p-3 flex justify-between items-center gap-2"><div><div class="font-semibold text-xs">${esc(m.name)}</div><div class="text-[10.5px] text-[var(--text-muted)]">${esc(m.cat)}</div><div class="font-mono tabular text-xs font-bold mt-0.5">${fmtIDR(m.price)}</div></div><button type="button" onclick="posAddItem('${m.id}')" class="btn btn-primary btn-sm">+ Add</button></div>`).join('')}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 erp-card p-4 space-y-3 text-xs h-fit sticky top-[72px]">
+          <div class="font-bold uppercase text-[var(--text-muted)] flex justify-between"><span>Keranjang Order (${state.posCart.reduce((s,c)=>s+c.qty,0)} item)</span><button type="button" onclick="state.posCart=[];renderView()" class="text-red-600 text-[11px] font-semibold">Kosongkan</button></div>
+          <div class="divide-y divide-[var(--border-hairline)] max-h-64 overflow-y-auto">
+            ${state.posCart.map((c, idx) => `<div class="py-2 space-y-1">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-semibold truncate">${esc(c.name)}</span>
+                <span class="font-mono tabular font-semibold">${fmtIDR(c.price * c.qty)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <input value="${esc(c.note || '')}" onchange="state.posCart[${idx}].note=this.value" placeholder="Catatan (mis: tanpa pedas)" class="erp-input !py-0.5 !px-2 text-[11px] flex-1" />
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="posQty(${idx},-1)" class="btn btn-secondary btn-sm !px-2">−</button>
+                  <span class="font-mono w-5 text-center">${c.qty}</span>
+                  <button type="button" onclick="posQty(${idx},1)" class="btn btn-secondary btn-sm !px-2">+</button>
+                </div>
+              </div>
+            </div>`).join('') || '<div class="py-8 text-center text-[var(--text-muted)]">Pilih menu dari katalog di sebelah kiri.</div>'}
+          </div>
+          ${showTax ? `
+            <div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] font-mono tabular space-y-1 text-[11.5px]">
+              <div class="flex justify-between"><span>Subtotal (Nett)</span><span>${fmtIDR(calc.base)}</span></div>
+              <div class="flex justify-between"><span>Uang Servis / SC (${Math.round(calc.scRate*100)}%)</span><span>${fmtIDR(calc.sc)}</span></div>
+              <div class="flex justify-between"><span>DPP</span><span>${fmtIDR(calc.dpp)}</span></div>
+              <div class="flex justify-between"><span>PBJT Mamin (${Math.round(calc.taxRate*100)}%)</span><span>${fmtIDR(calc.pbjt)}</span></div>
+              ${calc.beaMeterai ? `<div class="flex justify-between text-[#D97706]"><span>Bea Meterai (&gt; Rp 5jt)</span><span>${fmtIDR(calc.beaMeterai)}</span></div>` : ''}
+              <div class="flex justify-between font-bold text-sm border-t border-[var(--border)] pt-1.5"><span>TOTAL TAGIHAN</span><span>${fmtIDR(calc.exactTotal)}</span></div>
+            </div>
+          ` : `
+            <div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] flex justify-between font-mono font-bold text-sm">
+              <span class="font-sans">Total Tagihan</span><span class="tabular">${fmtIDR(calc.exactTotal)}</span>
+            </div>
+          `}
+          <button type="button" onclick="posSendToKitchen()" class="btn btn-primary w-full !py-2.5">Kirim ke Dapur (KOT)</button>
+        </div>
+      </div>`;
+    }
+    function posAddItem(id) {
+      const m = state.menu_items.find(x => x.id === id); if (!m) return;
+      const ex = state.posCart.find(c => c.id === id);
+      if (ex) ex.qty++; else state.posCart.push({ ...m, qty: 1, note: '' });
+      renderView();
+    }
+    function posQty(idx, d) {
+      state.posCart[idx].qty += d;
+      if (state.posCart[idx].qty <= 0) state.posCart.splice(idx, 1);
+      renderView();
+    }
+    function posSendToKitchen() {
+      if (!state.posCart.length) { toast('Keranjang Kosong', 'Tambahkan minimal 1 item menu.', 'warning'); return; }
+      let linkedResId = '', linkedRoom = '', tableOrRoom = state.posTable;
+      if (state.posOrderType === 'Room Service') {
+        const res = state.reservations.find(r => r.id === state.posRoomTarget && r.status === 'Checked-In');
+        if (!res) { toast('Pilih Kamar', 'Pilih kamar tamu in-house untuk Room Service.', 'warning'); return; }
+        linkedResId = res.id; linkedRoom = res.roomNumber; tableOrRoom = `Kamar ${res.roomNumber}`;
+      } else if (state.posOrderType === 'Take Away / Walk-In') tableOrRoom = 'Walk-In';
+
+      const sub = state.posCart.reduce((s, c) => s + c.price * c.qty, 0);
+      const calc = IDTaxEngine.calculate({ amount: sub, category: 'PBJT_FNB', applyMeterai: true });
+      const seq = String(state.pos_orders.length + 1).padStart(3, '0');
+      const ordId = `ORD-2612-${seq}`;
+      DavpitalityAPI.call('POST', '/api/v3.1/pos/orders', () => {
+        state.pos_orders.unshift({
+          id: ordId, outlet: state.posOutlet, orderType: state.posOrderType, tableOrRoom,
+          linkedReservationId: linkedResId, linkedRoomNumber: linkedRoom,
+          status: 'BARU', items: state.posCart.map(c => ({ ...c })),
+          subtotal: sub, totalEst: calc.exactTotal,
+          createdAt: nowISO(), createdBy: state.currentUser.username, servedAt: '', servedBy: ''
+        });
+        state.posCart = [];
+      }, ['fb_pos','fo','general_manager','it_officer'], 'KOT_CREATED');
+      state.fnbTab = 'kot'; state.kotFilter = 'SEMUA';
+      renderSidebar(); renderView();
+      toast('KOT Terkirim ke Dapur', `Order ${ordId} (${tableOrRoom}) berstatus BARU.`, 'success');
+    }
+
+    function renderKotStepper(status) {
+      const steps = ['BARU','DIPROSES','SIAP','DISAJIKAN'];
+      const finalDone = status === 'POSTED_TO_FOLIO' || status === 'INVOICED';
+      const curIdx = status === 'BATAL' ? -1 : finalDone ? 4 : steps.indexOf(status);
+      return `<div class="flex flex-wrap items-center gap-1 mt-1.5">
+        ${steps.map((st, i) => `<span class="step-pill ${i < curIdx ? 'done' : i === curIdx ? 'current' : ''}">${i < curIdx ? '✓' : ''}${st}</span>`).join('<span class="text-[10px] text-[var(--text-muted)]">→</span>')}
+        <span class="text-[10px] text-[var(--text-muted)]">→</span>
+        <span class="step-pill ${finalDone ? 'done' : ''}">${status === 'POSTED_TO_FOLIO' ? '✓ MASUK FOLIO' : status === 'INVOICED' ? '✓ INVOICE TERBIT' : 'FOLIO / INVOICE'}</span>
+      </div>`;
+    }
+
+    function renderFnbKot() {
+      const chips = [
+        ['SEMUA','Semua'], ['BARU','BARU'], ['DIPROSES','DIPROSES'], ['SIAP','SIAP'],
+        ['DISAJIKAN','DISAJIKAN'], ['POSTED_TO_FOLIO','MASUK FOLIO'], ['INVOICED','INVOICE TERBIT'], ['BATAL','BATAL']
+      ];
+      const list = state.pos_orders.filter(o => state.kotFilter === 'SEMUA' || o.status === state.kotFilter);
+      const canSeeFolio = hasAccess(state.currentUser.role, 'front_office') || hasAccess(state.currentUser.role, 'reservations');
+
+      return `<div class="space-y-3">
+        <div class="flex flex-wrap gap-1.5">
+          ${chips.map(([k, lbl]) => {
+            const cnt = k === 'SEMUA' ? state.pos_orders.length : state.pos_orders.filter(o => o.status === k).length;
+            return `<button type="button" onclick="state.kotFilter='${k}';renderView()" class="btn btn-sm ${state.kotFilter===k?'btn-primary':'btn-secondary'}">${lbl} <span class="font-mono opacity-75">(${cnt})</span></button>`;
+          }).join('')}
+        </div>
+        <div class="grid md:grid-cols-2 gap-3">
+          ${list.map(o => {
+            const isServed = o.status === 'DISAJIKAN';
+            const isPosted = o.status === 'POSTED_TO_FOLIO';
+            const isInvoiced = o.status === 'INVOICED';
+            return `<div class="erp-card p-4 space-y-2.5 text-xs ${isServed ? 'border-emerald-400 dark:border-emerald-700' : ''}">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" onclick="openOrderDetailDrawer('${o.id}')" class="font-mono font-extrabold text-sm text-[#1D4ED8] hover:underline">${esc(o.id)}</button>
+                    ${orderStatusLabel(o.status)}
+                    <span class="badge b-neutral">${esc(o.outlet)}</span>
+                  </div>
+                  <div class="font-semibold mt-0.5">${esc(o.tableOrRoom)} ${o.linkedRoomNumber && o.orderType !== 'Room Service' ? `(Linked: Kamar ${esc(o.linkedRoomNumber)})` : ''}</div>
+                  <div class="text-[10.5px] text-[var(--text-muted)] font-mono">Dibuat: ${IDTaxEngine.formatTimeID(o.createdAt)} (${esc(o.createdBy)})${o.servedAt ? ` &bull; Disajikan: ${IDTaxEngine.formatTimeID(o.servedAt)} (${esc(o.servedBy)})` : ''}</div>
+                </div>
+                <div class="text-right font-mono tabular">
+                  <div class="text-[10px] text-[var(--text-muted)]">Total Tagihan</div>
+                  <div class="text-sm font-extrabold">${fmtIDR(o.totalEst)}</div>
+                </div>
+              </div>
+
+              ${renderKotStepper(o.status)}
+
+              <div class="p-2.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)] space-y-1">
+                ${(o.items || []).map(i => `<div class="flex justify-between gap-2"><span><strong>${i.qty}×</strong> ${esc(i.name)} ${i.note ? `<em class="text-[var(--text-muted)]">(${esc(i.note)})</em>` : ''}</span><span class="font-mono tabular">${fmtIDR(i.price * i.qty)}</span></div>`).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                ${o.status === 'BARU' ? `
+                  <div class="flex gap-1.5">
+                    <button type="button" onclick="advanceOrderStatus('${o.id}','DIPROSES')" class="btn btn-warning btn-sm">Mulai Masak</button>
+                    <button type="button" onclick="promptCancelOrder('${o.id}')" class="btn btn-danger btn-sm">Batalkan</button>
+                  </div>
+                  <span class="text-[11px] text-[var(--text-muted)] italic">🔒 Sajikan dahulu untuk Folio / Invoice</span>
+                ` : o.status === 'DIPROSES' ? `
+                  <button type="button" onclick="advanceOrderStatus('${o.id}','SIAP')" class="btn btn-primary btn-sm">Tandai Siap</button>
+                  <span class="text-[11px] text-[var(--text-muted)] italic">🔒 Sajikan dahulu untuk Folio / Invoice</span>
+                ` : o.status === 'SIAP' ? `
+                  <button type="button" onclick="advanceOrderStatus('${o.id}','DISAJIKAN')" class="btn btn-success btn-sm">Tandai Disajikan</button>
+                  <span class="text-[11px] text-[var(--text-muted)] italic">🔒 Sajikan dahulu untuk Folio / Invoice</span>
+                ` : isServed ? `
+                  <div class="flex flex-wrap gap-2 w-full">
+                    <button type="button" onclick="openFnbFolioModal('${o.id}')" class="btn btn-primary btn-sm flex-1">+ Tambah ke Folio</button>
+                    <button type="button" onclick="openFnbInvoiceModal('${o.id}')" class="btn btn-navy btn-sm flex-1">+ Buat Invoice</button>
+                  </div>
+                ` : isPosted ? `
+                  <span class="badge b-info font-mono">Folio Kamar ${esc(o.linkedRoomNumber)} (${esc(o.folioRef)})</span>
+                  <div class="flex gap-1.5">
+                    ${canSeeFolio ? `<button type="button" onclick="navigate('front_office');openFolioDrawer('${o.linkedRoomNumber}')" class="btn btn-secondary btn-sm">Lihat Folio</button>` : ''}
+                    <button type="button" onclick="openPrintPostingModal('${o.id}')" class="btn btn-secondary btn-sm">Cetak Bukti Posting</button>
+                  </div>
+                ` : isInvoiced ? `
+                  <span class="badge b-success font-mono">${esc(o.invoiceNo)}</span>
+                  <button type="button" onclick="openPrintInvoiceModal('${o.invoiceId}')" class="btn btn-secondary btn-sm">Lihat / Cetak Invoice</button>
+                ` : `<span class="text-[11px] text-red-600">Alasan: ${esc(o.cancelReason || '-')}</span>`}
+              </div>
+            </div>`;
+          }).join('') || '<div class="md:col-span-2 erp-card p-8 text-center text-[var(--text-muted)]">Tidak ada order pada filter ini.</div>'}
+        </div>
+      </div>`;
+    }
+
+    function advanceOrderStatus(orderId, nextStatus) {
+      DavpitalityAPI.call('PATCH', `/api/v3.1/pos/orders/${orderId}/status`, () => {
+        const o = state.pos_orders.find(x => x.id === orderId); if (!o) throw new Error('Order tidak ditemukan');
+        o.status = nextStatus;
+        if (nextStatus === 'DISAJIKAN') { o.servedAt = nowISO(); o.servedBy = state.currentUser.username; }
+      }, ['fb_pos','fo','general_manager','it_officer'], `KOT_STATUS_${nextStatus}`);
+      renderSidebar(); renderView();
+      toast('Status Order Diperbarui', `${orderId} → ${nextStatus}${nextStatus==='DISAJIKAN'?' (Folio & Invoice terbuka!)':''}`, 'success');
+    }
+
+    function promptCancelOrder(orderId) {
+      openModal(`<form onsubmit="confirmCancelOrder(event,'${orderId}')" class="p-5 text-xs space-y-3">
+        <h3 class="font-bold text-base text-[#DC2626]">Batalkan Order ${esc(orderId)}</h3>
+        <div><label class="font-semibold block mb-1">Alasan Pembatalan *</label><input id="cancelReason" required placeholder="Mis: Tamu membatalkan pesanan" class="erp-input w-full" /></div>
+        <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="btn btn-secondary">Kembali</button><button type="submit" class="btn btn-danger">Konfirmasi Batal</button></div>
+      </form>`, '420px');
+    }
+    function confirmCancelOrder(e, orderId) {
+      e.preventDefault();
+      const reason = document.getElementById('cancelReason').value.trim();
+      DavpitalityAPI.call('PATCH', `/api/v3.1/pos/orders/${orderId}/cancel`, () => {
+        const o = state.pos_orders.find(x => x.id === orderId); o.status = 'BATAL'; o.cancelReason = reason;
+      }, ['fb_pos','fo','general_manager','it_officer'], 'KOT_CANCELLED');
+      closeModal(); renderSidebar(); renderView();
+      toast('Order Dibatalkan', `${orderId} telah dicatat ke audit log.`, 'warning');
+    }
+
+    function openOrderDetailDrawer(orderId) {
+      const o = state.pos_orders.find(x => x.id === orderId); if (!o) return;
+      const showTax = canViewTaxAndSums();
+      const calc = IDTaxEngine.calculate({ amount: o.subtotal, category: 'PBJT_FNB', applyMeterai: true });
+      document.getElementById('orderDetailDrawer').innerHTML = `
+        <div class="px-5 py-3.5 bg-[#0F2942] text-white flex justify-between items-center">
+          <div><div class="font-mono text-[10.5px] text-sky-200">${esc(o.outlet)} &bull; ${esc(o.tableOrRoom)}</div><div class="font-bold text-base">${esc(o.id)}</div></div>
+          <button type="button" onclick="closeAllDrawers()" class="text-white text-xl">✕</button>
+        </div>
+        <div class="p-4 flex-1 overflow-y-auto space-y-3 text-xs">
+          <div>${orderStatusLabel(o.status)}</div>
+          ${renderKotStepper(o.status)}
+          <table class="erp-table border border-[var(--border-hairline)]"><thead><tr><th>Item</th><th class="text-right">Qty</th><th class="text-right">Subtotal</th></tr></thead><tbody>
+            ${(o.items || []).map(i => `<tr><td>${esc(i.name)} ${i.note?`<div class="text-[10.5px] text-[var(--text-muted)]">${esc(i.note)}</div>`:''}</td><td class="text-right font-mono">${i.qty}</td><td class="text-right font-mono tabular">${fmtIDR(i.price*i.qty)}</td></tr>`).join('')}
+          </tbody></table>
+          ${showTax ? `<div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] font-mono tabular space-y-1">
+            <div class="flex justify-between"><span>Subtotal</span><span>${fmtIDR(calc.base)}</span></div>
+            <div class="flex justify-between"><span>SC (10%)</span><span>${fmtIDR(calc.sc)}</span></div>
+            <div class="flex justify-between"><span>PBJT (10%)</span><span>${fmtIDR(calc.pbjt)}</span></div>
+            ${calc.beaMeterai?`<div class="flex justify-between text-[#D97706]"><span>Bea Meterai</span><span>${fmtIDR(calc.beaMeterai)}</span></div>`:''}
+            <div class="flex justify-between font-bold text-sm border-t pt-1"><span>TOTAL TAGIHAN</span><span>${fmtIDR(calc.exactTotal)}</span></div>
+          </div>` : `<div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] flex justify-between font-mono font-bold text-sm"><span>Total Tagihan</span><span>${fmtIDR(calc.exactTotal)}</span></div>`}
+          ${o.status === 'DISAJIKAN' ? `<div class="flex gap-2 pt-2"><button type="button" onclick="closeAllDrawers();openFnbFolioModal('${o.id}')" class="btn btn-primary flex-1">+ Tambah ke Folio</button><button type="button" onclick="closeAllDrawers();openFnbInvoiceModal('${o.id}')" class="btn btn-navy flex-1">+ Buat Invoice</button></div>` : ''}
+        </div>`;
+      closeAllDrawers(); document.getElementById('drawerBackdrop').classList.add('open'); document.getElementById('orderDetailDrawer').classList.add('open');
+    }
+
+    /* -------- MODAL 1: #modal-fnb-folio (TAMBAH KE FOLIO TAMU) -------- */
+    function openFnbFolioModal(orderId) {
+      const o = state.pos_orders.find(x => x.id === orderId);
+      if (!o || o.status !== 'DISAJIKAN') { toast('Tidak Diizinkan', 'Hanya order berstatus DISAJIKAN yang dapat diposting ke Folio.', 'error'); return; }
+      const inHouse = state.reservations.filter(r => r.status === 'Checked-In');
+      const showTax = canViewTaxAndSums();
+      const calc = IDTaxEngine.calculate({ amount: o.subtotal, category: 'PBJT_FNB', applyMeterai: true });
+
+      openNamedModal('modal-fnb-folio', `<form onsubmit="submitFnbFolio(event,'${o.id}')" class="p-5 text-xs space-y-3">
+        <div class="flex justify-between items-start border-b border-[var(--border)] pb-2.5">
+          <div><div class="text-[10.5px] font-mono text-[#1D4ED8] font-bold">POSTING KE FOLIO TAMU</div><h3 class="text-base font-bold">Tambah ke Folio — ${esc(o.id)}</h3></div>
+          <button type="button" onclick="closeNamedModal('modal-fnb-folio')" class="text-lg text-[var(--text-muted)]">✕</button>
+        </div>
+        <div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)] grid sm:grid-cols-2 gap-1.5">
+          <div><strong>Outlet:</strong> ${esc(o.outlet)}</div>
+          <div><strong>Meja/Asal:</strong> ${esc(o.tableOrRoom)}</div>
+          <div><strong>Disajikan:</strong> ${IDTaxEngine.formatTimeID(o.servedAt)} WIB (${esc(o.servedBy)})</div>
+          <div><strong>Jumlah Item:</strong> ${(o.items||[]).reduce((s,i)=>s+i.qty,0)} item</div>
+        </div>
+        <div class="space-y-2">
+          <div><label class="font-semibold block mb-1">Pilih Kamar / Tamu In-House (Checked-In) *</label>
+            <select id="ffResId" required class="erp-input w-full">
+              <option value="">— Pilih Reservasi / Kamar Aktif —</option>
+              ${inHouse.map(r => `<option value="${r.id}" ${o.linkedReservationId===r.id?'selected':''}>Kamar ${r.roomNumber} — ${esc(r.guestName)} (${esc(r.code)}) [Checked-In]</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div><label class="font-semibold block mb-1">Kategori Posting</label>
+              <select id="ffCat" class="erp-input w-full"><option value="Restoran - F&B" ${o.outlet==='Restoran'?'selected':''}>Restoran - F&amp;B</option><option value="Room Service" ${o.outlet==='Room Service'?'selected':''}>Room Service</option><option value="Bar & Lounge" ${o.outlet==='Bar & Lounge'?'selected':''}>Bar &amp; Lounge</option></select>
+            </div>
+            <div><label class="font-semibold block mb-1">Kode Akun GL</label>
+              <select id="ffGl" class="erp-input w-full font-mono text-[11px]"><option value="4100 Pendapatan F&B Restoran">4100 Pendapatan F&amp;B Restoran</option><option value="4110 Pendapatan Room Service" ${o.outlet==='Room Service'?'selected':''}>4110 Pendapatan Room Service</option><option value="4120 Pendapatan Bar & Lounge" ${o.outlet==='Bar & Lounge'?'selected':''}>4120 Pendapatan Bar &amp; Lounge</option></select>
+            </div>
+          </div>
+          <div><label class="font-semibold block mb-1">Catatan Folio</label><input id="ffNote" placeholder="Contoh: Tamu tanda tangan bill di meja" class="erp-input w-full" /></div>
+          <label class="flex items-center gap-2 p-2.5 rounded border border-amber-300 bg-amber-50 dark:bg-amber-950/20 dark:border-amber-800 cursor-pointer">
+            <input id="ffSigned" type="checkbox" required />
+            <span class="font-semibold">Konfirmasi tamu telah menandatangani bill/check (Guest Signature) *</span>
+          </label>
+        </div>
+
+        ${showTax ? `
+          <div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] font-mono tabular space-y-1">
+            <div class="flex justify-between"><span>Subtotal (Nett)</span><span>${fmtIDR(calc.base)}</span></div>
+            <div class="flex justify-between"><span>Uang Servis / SC (${Math.round(calc.scRate*100)}%)</span><span>${fmtIDR(calc.sc)}</span></div>
+            <div class="flex justify-between"><span>DPP</span><span>${fmtIDR(calc.dpp)}</span></div>
+            <div class="flex justify-between"><span>PBJT Mamin (${Math.round(calc.taxRate*100)}%)</span><span>${fmtIDR(calc.pbjt)}</span></div>
+            ${calc.beaMeterai?`<div class="flex justify-between text-[#D97706]"><span>Bea Meterai (&gt; Rp 5jt)</span><span>${fmtIDR(calc.beaMeterai)}</span></div>`:''}
+            <div class="flex justify-between font-bold text-sm border-t border-[var(--border)] pt-1.5"><span>TOTAL TAGIHAN</span><span>${fmtIDR(calc.exactTotal)}</span></div>
+            <div class="font-sans text-[11px] pt-1"><strong>Terbilang:</strong> <em>${esc(calc.terbilang)}</em></div>
+          </div>
+        ` : `
+          <div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] flex justify-between font-mono font-bold text-sm">
+            <span class="font-sans">Total Tagihan</span><span class="tabular">${fmtIDR(calc.exactTotal)}</span>
+          </div>
+        `}
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNamedModal('modal-fnb-folio')" class="btn btn-secondary">Batal</button>
+          <button type="submit" class="btn btn-primary">Konfirmasi &amp; Posting ke Folio</button>
+        </div>
+      </form>`);
+    }
+
+    function executePostToFolio(orderId, payload) {
+      const o = state.pos_orders.find(x => x.id === orderId);
+      if (!o || o.status !== 'DISAJIKAN') throw new Error('Order sudah diproses atau belum disajikan.');
+      const res = state.reservations.find(r => r.id === payload.reservationId && r.status === 'Checked-In');
+      if (!res) throw new Error('Reservasi aktif tidak ditemukan.');
+      const calc = IDTaxEngine.calculate({ amount: o.subtotal, category: 'PBJT_FNB', applyMeterai: true });
+      const ref = `FC-FNB-${Math.floor(1000 + Math.random() * 8999)}`;
+      const itemSummary = (o.items || []).map(i => `${i.name} x${i.qty}`).join(', ');
+      res.folioCharges = res.folioCharges || [];
+      res.folioCharges.push({
+        id: ref, source: 'FNB_POS', orderId: o.id, outlet: o.outlet,
+        description: `F&B Order ${o.id} (${itemSummary})`,
+        postingDate: nowISO(), postedBy: state.currentUser.username,
+        amountGross: calc.exactTotal, netAmount: calc.base,
+        taxBreakdown: calc, glAccount: payload.glAccount,
+        note: payload.note, guestSigned: true
+      });
+      o.status = 'POSTED_TO_FOLIO';
+      o.folioRef = ref; o.linkedReservationId = res.id; o.linkedRoomNumber = res.roomNumber;
+      o.postedAt = nowISO(); o.postedBy = state.currentUser.username;
+      return { orderId: o.id, folioRef: ref, roomNumber: res.roomNumber };
+    }
+
+    function submitFnbFolio(e, orderId) {
+      e.preventDefault();
+      const payload = {
+        reservationId: document.getElementById('ffResId').value,
+        category: document.getElementById('ffCat').value,
+        glAccount: document.getElementById('ffGl').value,
+        note: document.getElementById('ffNote').value.trim(),
+        guestSigned: document.getElementById('ffSigned').checked
+      };
+      const resp = DavpitalityAPI.post(`pos/orders/${orderId}/post-to-folio`, payload);
+      if (resp.status >= 400) { toast('Gagal Posting', resp.data.error, 'error'); return; }
+      closeNamedModal('modal-fnb-folio'); renderSidebar(); renderView();
+      toast('Berhasil Masuk Folio', `Order ${orderId} diposting ke Kamar ${resp.data.roomNumber} (${resp.data.folioRef}).`, 'success');
+    }
+
+    /* -------- MODAL 2: #modal-fnb-invoice (BUAT INVOICE F&B RESMI) -------- */
+    function openFnbInvoiceModal(orderId) {
+      const o = state.pos_orders.find(x => x.id === orderId);
+      if (!o || o.status !== 'DISAJIKAN') { toast('Tidak Diizinkan', 'Hanya order berstatus DISAJIKAN yang dapat diterbitkan Invoice.', 'error'); return; }
+      state._invOrderId = orderId;
+      state._invDraft = { customerType: 'INDIVIDUAL', paymentMethod: 'LUNAS_QRIS', tendered: o.totalEst };
+      renderFnbInvoiceModalBody();
+      document.getElementById('modal-fnb-invoice').classList.add('open');
+    }
+
+    function renderFnbInvoiceModalBody() {
+      const o = state.pos_orders.find(x => x.id === state._invOrderId); if (!o) return;
+      const d = state._invDraft;
+      const isCash = d.paymentMethod === 'LUNAS_TUNAI';
+      const isQris = d.paymentMethod === 'LUNAS_QRIS';
+      const calc = IDTaxEngine.calculate({
+        amount: o.subtotal, category: 'PBJT_FNB', applyMeterai: true,
+        paymentMethod: isCash ? 'TUNAI' : isQris ? 'QRIS' : 'NON_CASH'
+      });
+      const showTax = canViewTaxAndSums();
+      const change = isCash ? Math.max(0, (Number(d.tendered) || 0) - calc.payableTotal) : 0;
+
+      document.getElementById('modalFnbInvoiceBox').innerHTML = `<form onsubmit="submitFnbInvoice(event)" class="p-5 text-xs space-y-3">
+        <div class="flex justify-between items-start border-b border-[var(--border)] pb-2.5">
+          <div><div class="text-[10.5px] font-mono text-[#1D4ED8] font-bold">PENERBITAN INVOICE F&amp;B RESMI</div><h3 class="text-base font-bold">Buat Invoice — ${esc(o.id)}</h3></div>
+          <button type="button" onclick="closeNamedModal('modal-fnb-invoice')" class="text-lg text-[var(--text-muted)]">✕</button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-2.5">
+          <div><label class="font-semibold block mb-1">Tipe Pelanggan</label>
+            <select onchange="state._invDraft.customerType=this.value;renderFnbInvoiceModalBody()" class="erp-input w-full">
+              <option value="INDIVIDUAL" ${d.customerType==='INDIVIDUAL'?'selected':''}>Tamu Walk-In / Individu</option>
+              <option value="CORPORATE" ${d.customerType==='CORPORATE'?'selected':''}>Korporat / Perusahaan (B2B)</option>
+            </select>
+          </div>
+          <div><label class="font-semibold block mb-1">Metode Pembayaran &amp; Status</label>
+            <select onchange="state._invDraft.paymentMethod=this.value;renderFnbInvoiceModalBody()" class="erp-input w-full">
+              <option value="LUNAS_TUNAI" ${d.paymentMethod==='LUNAS_TUNAI'?'selected':''}>LUNAS — Tunai (Cash)</option>
+              <option value="LUNAS_QRIS" ${d.paymentMethod==='LUNAS_QRIS'?'selected':''}>LUNAS — QRIS</option>
+              <option value="LUNAS_EDC" ${d.paymentMethod==='LUNAS_EDC'?'selected':''}>LUNAS — Kartu Debit/Kredit (EDC)</option>
+              <option value="LUNAS_TRANSFER" ${d.paymentMethod==='LUNAS_TRANSFER'?'selected':''}>LUNAS — Transfer Bank (VA/BCA)</option>
+              <option value="AR_PIUTANG" ${d.paymentMethod==='AR_PIUTANG'?'selected':''}>BELUM LUNAS — Piutang (AR / City Ledger)</option>
+            </select>
+          </div>
+        </div>
+
+        <div><label class="font-semibold block mb-1">${d.customerType==='CORPORATE'?'Nama Perusahaan *':'Nama Tamu'}</label><input id="fiName" ${d.customerType==='CORPORATE'?'required':''} placeholder="${d.customerType==='CORPORATE'?'PT Contoh Nusantara':'Tamu Walk-In'}" class="erp-input w-full" /></div>
+
+        ${d.customerType === 'CORPORATE' ? `
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div><label class="font-semibold block mb-1">Alamat Perusahaan *</label><input id="fiAddr" required placeholder="Jl. Jenderal Sudirman No. 1" class="erp-input w-full" /></div>
+            <div><label class="font-semibold block mb-1">NIK / NPWP (16 digit) *</label><input id="fiNpwp" required oninput="checkInvNpwp(this.value)" placeholder="0123456789012345" class="erp-input w-full font-mono" /><div id="fiNpwpMsg" class="text-[10.5px] mt-0.5 text-[var(--text-muted)]">Wajib 16 digit numerik.</div></div>
+          </div>
+        ` : ''}
+
+        ${isCash ? `
+          <div class="grid grid-cols-2 gap-2 p-2.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
+            <div><label class="font-semibold block mb-1">Uang Diterima (Rp)</label><input id="fiTender" type="number" value="${d.tendered || calc.payableTotal}" oninput="state._invDraft.tendered=+this.value;document.getElementById('fiChangeVal').textContent=fmtIDR(Math.max(0,this.value-${calc.payableTotal}))" class="erp-input w-full font-mono" /></div>
+            <div class="flex flex-col justify-center"><span class="text-[10.5px] text-[var(--text-muted)]">Kembalian</span><span id="fiChangeVal" class="font-mono font-bold text-base text-[#059669]">${fmtIDR(change)}</span></div>
+          </div>
+        ` : (d.paymentMethod === 'LUNAS_EDC' || d.paymentMethod === 'LUNAS_TRANSFER') ? `
+          <div><label class="font-semibold block mb-1">${d.paymentMethod==='LUNAS_EDC'?'Approval Code (opsional)':'Nomor Referensi Transfer (opsional)'}</label><input id="fiRefNo" placeholder="REF-123456" class="erp-input w-full font-mono" /></div>
+        ` : ''}
+
+        ${showTax ? `
+          <div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] font-mono tabular space-y-1">
+            <div class="flex justify-between"><span>Subtotal (Nett)</span><span>${fmtIDR(calc.base)}</span></div>
+            <div class="flex justify-between"><span>Uang Servis / SC (10%)</span><span>${fmtIDR(calc.sc)}</span></div>
+            <div class="flex justify-between"><span>DPP</span><span>${fmtIDR(calc.dpp)}</span></div>
+            <div class="flex justify-between"><span>PBJT Mamin (10% — UU HKPD 1/2022)</span><span>${fmtIDR(calc.pbjt)}</span></div>
+            ${calc.beaMeterai?`<div class="flex justify-between text-[#D97706]"><span>Bea Meterai (&gt; Rp 5jt — UU 10/2020)</span><span>${fmtIDR(calc.beaMeterai)}</span></div>`:''}
+            ${isCash && calc.cashRounding ? `<div class="flex justify-between"><span>Pembulatan Tunai (GL 4900)</span><span>${fmtIDR(calc.cashRounding)}</span></div>`:''}
+            ${isQris ? `<div class="flex justify-between text-sky-700 dark:text-sky-300"><span>BI QRIS MDR Internal (0,7%)</span><span>${fmtIDR(calc.qrisMdr)}</span></div>`:''}
+            <div class="flex justify-between font-bold text-sm border-t border-[var(--border)] pt-1.5"><span>TOTAL TAGIHAN</span><span>${fmtIDR(calc.payableTotal)}</span></div>
+            <div class="font-sans text-[11px] pt-1"><strong>Terbilang:</strong> <em>${esc(calc.terbilang)}</em></div>
+          </div>
+        ` : `
+          <div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] flex justify-between font-mono font-bold text-sm">
+            <span class="font-sans">Total Tagihan</span><span class="tabular">${fmtIDR(calc.payableTotal)}</span>
+          </div>
+        `}
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeNamedModal('modal-fnb-invoice')" class="btn btn-secondary">Batal</button>
+          <button type="submit" class="btn btn-primary">Terbitkan Invoice</button>
+        </div>
+      </form>`;
+    }
+
+    function checkInvNpwp(val) {
+      const r = IDTaxEngine.validateNikNpwp(val);
+      const el = document.getElementById('fiNpwpMsg'); if (!el) return;
+      el.textContent = r.msg;
+      el.className = `text-[10.5px] mt-0.5 ${r.valid ? 'text-[#059669] font-semibold' : 'text-[#DC2626]'}`;
+    }
+
+    function executeCreateInvoice(orderId, payload) {
+      const o = state.pos_orders.find(x => x.id === orderId);
+      if (!o || o.status !== 'DISAJIKAN') throw new Error('Order sudah diproses atau belum disajikan.');
+      if (payload.customerType === 'CORPORATE' && !IDTaxEngine.validateNikNpwp(payload.npwp).valid) {
+        throw new Error('NIK / NPWP Korporat wajib 16 digit numerik.');
+      }
+      const isCash = payload.paymentMethod === 'LUNAS_TUNAI';
+      const isQris = payload.paymentMethod === 'LUNAS_QRIS';
+      const isAr = payload.paymentMethod === 'AR_PIUTANG';
+      const calc = IDTaxEngine.calculate({ amount: o.subtotal, category: 'PBJT_FNB', applyMeterai: true, paymentMethod: isCash ? 'TUNAI' : isQris ? 'QRIS' : 'NON_CASH' });
+      const seq = String(state.fnb_invoices.length + 1).padStart(4, '0');
+      const invoiceId = `INVF-${seq}`;
+      const invoiceNo = `INV-FNB/2026/12/${seq}`;
+      const methodLabel = payload.paymentMethod.replace('LUNAS_','').replace('AR_PIUTANG','Piutang (AR)');
+
+      const inv = {
+        id: invoiceId, invoiceNo, orderId: o.id, outlet: o.outlet, tableOrRoom: o.tableOrRoom,
+        customerType: payload.customerType, customerName: payload.customerName || 'Tamu Walk-In',
+        companyAddress: payload.companyAddress || '', npwp: payload.npwp || '',
+        paymentMethod: methodLabel, paymentStatus: isAr ? 'BELUM LUNAS' : 'LUNAS',
+        refNo: payload.refNo || '', items: [...o.items],
+        subtotal: calc.base, sc: calc.sc, dpp: calc.dpp, pbjt: calc.pbjt,
+        beaMeterai: calc.beaMeterai, cashRounding: calc.cashRounding, qrisMdr: calc.qrisMdr,
+        totalAmount: calc.payableTotal, terbilang: calc.terbilang,
+        tendered: isCash ? (Number(payload.tendered) || calc.payableTotal) : calc.payableTotal,
+        change: isCash ? Math.max(0, (Number(payload.tendered) || calc.payableTotal) - calc.payableTotal) : 0,
+        createdAt: nowISO(), createdBy: state.currentUser.username
+      };
+      state.fnb_invoices.unshift(inv);
+      o.status = 'INVOICED'; o.invoiceId = invoiceId; o.invoiceNo = invoiceNo;
+
+      // Auto-write journal entry to Back Office ar_ap_ledger
+      state.ar_ap_ledger.unshift(
+        { id: 'GL-' + Date.now() + '1', date: state.bizDate, ref: invoiceNo, coa: isAr ? '1120' : '1105', account: isAr ? 'Piutang Usaha (AR)' : `Kas / ${methodLabel}`, debit: calc.payableTotal, credit: 0, desc: `Invoice F&B ${inv.customerName}` },
+        { id: 'GL-' + Date.now() + '2', date: state.bizDate, ref: invoiceNo, coa: '4100', account: 'Pendapatan F&B', debit: 0, credit: calc.base, desc: `Nett F&B (${o.outlet})` },
+        { id: 'GL-' + Date.now() + '3', date: state.bizDate, ref: invoiceNo, coa: '2130', account: 'Hutang Uang Servis', debit: 0, credit: calc.sc, desc: 'Permenaker 7/2016' },
+        { id: 'GL-' + Date.now() + '4', date: state.bizDate, ref: invoiceNo, coa: '2120', account: 'Hutang PBJT Mamin', debit: 0, credit: calc.pbjt, desc: 'UU HKPD 1/2022' }
+      );
+      if (calc.beaMeterai > 0) state.ar_ap_ledger.unshift({ id: 'GL-' + Date.now() + '5', date: state.bizDate, ref: invoiceNo, coa: '2170', account: 'Hutang Bea Meterai', debit: 0, credit: calc.beaMeterai, desc: 'UU 10/2020' });
+      return inv;
+    }
+
+    function submitFnbInvoice(e) {
+      e.preventDefault();
+      const d = state._invDraft;
+      const payload = {
+        customerType: d.customerType,
+        paymentMethod: d.paymentMethod,
+        customerName: document.getElementById('fiName')?.value.trim() || 'Tamu Walk-In',
+        companyAddress: document.getElementById('fiAddr')?.value.trim() || '',
+        npwp: document.getElementById('fiNpwp')?.value.trim() || '',
+        refNo: document.getElementById('fiRefNo')?.value.trim() || '',
+        tendered: document.getElementById('fiTender')?.value || d.tendered
+      };
+      const resp = DavpitalityAPI.post(`pos/orders/${state._invOrderId}/create-invoice`, payload);
+      if (resp.status >= 400) { toast('Gagal Terbitkan Invoice', resp.data.error, 'error'); return; }
+      closeNamedModal('modal-fnb-invoice'); renderSidebar(); renderView();
+      toast('Invoice Terbit', `${resp.data.invoiceNo} berhasil dibuat & dijurnal.`, 'success');
+      openPrintInvoiceModal(resp.data.id);
+    }
+
+    /* -------- TAB 3: DAFTAR INVOICE F&B + PRINT MODAL -------- */
+    function renderFnbInvoices() {
+      const postedRows = state.pos_orders.filter(o => o.status === 'POSTED_TO_FOLIO').map(o => ({
+        isFolio: true, id: o.id, docNo: o.folioRef, orderId: o.id, outlet: o.outlet,
+        loc: o.tableOrRoom, customer: `Kamar ${o.linkedRoomNumber}`, payStatus: 'MASUK FOLIO',
+        total: o.totalEst, ts: o.postedAt, actor: o.postedBy
+      }));
+      const invRows = state.fnb_invoices.map(i => ({
+        isFolio: false, id: i.id, docNo: i.invoiceNo, orderId: i.orderId, outlet: i.outlet,
+        loc: i.tableOrRoom, customer: i.customerName, payStatus: i.paymentStatus,
+        total: i.totalAmount, ts: i.createdAt, actor: i.createdBy
+      }));
+      const all = [...invRows, ...postedRows].filter(r =>
+        (state.invTypeFilter === 'ALL' || (state.invTypeFilter === 'INV' ? !r.isFolio : r.isFolio)) &&
+        (!state.invSearch || r.docNo.toLowerCase().includes(state.invSearch.toLowerCase()) || r.customer.toLowerCase().includes(state.invSearch.toLowerCase()) || r.orderId.toLowerCase().includes(state.invSearch.toLowerCase()))
+      );
+
+      return `<div class="space-y-3">
+        <div class="flex flex-wrap gap-2 text-xs">
+          <input value="${esc(state.invSearch)}" oninput="state.invSearch=this.value;renderView()" placeholder="Cari No. Dokumen, Order, Tamu..." class="erp-input w-64" />
+          <select onchange="state.invTypeFilter=this.value;renderView()" class="erp-input"><option value="ALL">Semua Dokumen</option><option value="INV">Invoice Resmi</option><option value="FOLIO">Posting Folio</option></select>
+        </div>
+        <div class="erp-card overflow-x-auto"><table class="erp-table">
+          <thead><tr><th>No. Dokumen</th><th>Order ID</th><th>Tipe</th><th>Outlet &amp; Lokasi</th><th>Tamu / Perusahaan</th><th>Status Pembayaran</th><th class="text-right">Total Tagihan</th><th>Waktu &amp; Petugas</th><th>Aksi</th></tr></thead>
+          <tbody>
+            ${all.map(r => `<tr>
+              <td class="font-mono font-bold text-[#1D4ED8]">${esc(r.docNo)}</td>
+              <td class="font-mono">${esc(r.orderId)}</td>
+              <td><span class="badge ${r.isFolio?'b-info':'b-success'}">${r.isFolio?'Posting Folio':'Invoice Resmi'}</span></td>
+              <td>${esc(r.outlet)} &bull; ${esc(r.loc)}</td>
+              <td class="font-semibold">${esc(r.customer)}</td>
+              <td><span class="badge ${r.payStatus==='LUNAS'?'b-success':r.payStatus==='BELUM LUNAS'?'b-warning':'b-info'}">${esc(r.payStatus)}</span></td>
+              <td class="font-mono tabular text-right font-bold">${fmtIDR(r.total)}</td>
+              <td class="font-mono text-[11px]">${IDTaxEngine.formatTimeID(r.ts)} &bull; ${esc(r.actor)}</td>
+              <td class="space-x-1">
+                ${r.isFolio
+                  ? `<button type="button" onclick="openPrintPostingModal('${r.orderId}')" class="btn btn-secondary btn-sm">Cetak Bukti</button>`
+                  : `<button type="button" onclick="openPrintInvoiceModal('${r.id}')" class="btn btn-secondary btn-sm">Preview / Cetak</button>${r.payStatus==='BELUM LUNAS'?`<button type="button" onclick="markInvoicePaid('${r.id}')" class="btn btn-success btn-sm">Tandai Lunas</button>`:''}`}
+              </td>
+            </tr>`).join('') || '<tr><td colspan="9" class="text-center py-6 text-[var(--text-muted)]">Belum ada dokumen.</td></tr>'}
+          </tbody>
+        </table></div>
+      </div>`;
+    }
+
+    function markInvoicePaid(id) {
+      DavpitalityAPI.call('PATCH', `/api/v3.1/fnb/invoices/${id}/pay`, () => {
+        const inv = state.fnb_invoices.find(x => x.id === id); if (!inv) return;
+        inv.paymentStatus = 'LUNAS';
+        state.ar_ap_ledger.unshift(
+          { id: 'GL-' + Date.now() + 'a', date: state.bizDate, ref: inv.invoiceNo, coa: '1105', account: 'Kas / Bank', debit: inv.totalAmount, credit: 0, desc: `Pelunasan AR ${inv.customerName}` },
+          { id: 'GL-' + Date.now() + 'b', date: state.bizDate, ref: inv.invoiceNo, coa: '1120', account: 'Piutang Usaha (AR)', debit: 0, credit: inv.totalAmount, desc: `Settle ${inv.invoiceNo}` }
+        );
+      }, ['fb_pos','fo','general_manager','it_officer'], 'FNB_INVOICE_SETTLED');
+      renderView(); toast('Invoice Lunas', 'Status diperbarui & jurnal pelunasan tercatat.', 'success');
+    }
+
+    function openPrintInvoiceModal(invId) {
+      const inv = state.fnb_invoices.find(x => x.id === invId); if (!inv) return;
+      const p = activeProp(), showTax = canViewTaxAndSums();
+      openNamedModal('modal-print-invoice', `<div class="p-6 print-sheet bg-white text-black text-xs">
+        <div class="flex justify-between items-start border-b-2 border-[#0F2942] pb-3 mb-4">
+          <div><div class="text-lg font-extrabold text-[#0F2942]">${esc(p.name)}</div><div>${esc(p.address)}</div><div>Telp: ${esc(p.phone)} &bull; NPWP: <span class="font-mono">${esc(p.npwp)}</span></div></div>
+          <div class="text-right font-mono"><div class="text-sm font-extrabold">OFFICIAL F&amp;B INVOICE</div><div class="text-[#1D4ED8] font-bold">${esc(inv.invoiceNo)}</div><div>Order: ${esc(inv.orderId)}</div><div>${fmtDate(inv.createdAt)} ${IDTaxEngine.formatTimeID(inv.createdAt)} ${p.tz}</div></div>
+        </div>
+        <div class="flex justify-between items-center mb-4 p-2.5 bg-slate-50 border border-slate-200 rounded">
+          <div><strong>Kepada:</strong> ${esc(inv.customerName)} ${inv.npwp?`<div class="font-mono text-[10.5px]">NPWP/NIK: ${esc(inv.npwp)}</div>`:''} ${inv.companyAddress?`<div class="text-[10.5px]">${esc(inv.companyAddress)}</div>`:''}</div>
+          <div class="px-3 py-1 rounded border-2 font-mono font-extrabold text-sm ${inv.paymentStatus==='LUNAS'?'border-emerald-700 text-emerald-700':'border-amber-600 text-amber-700'}">${esc(inv.paymentStatus)}</div>
+        </div>
+        <table class="w-full border-collapse border border-slate-300 mb-4">
+          <thead><tr class="bg-slate-100"><th class="border border-slate-300 p-2 text-left">Item</th><th class="border border-slate-300 p-2 text-right">Qty</th><th class="border border-slate-300 p-2 text-right">Harga</th><th class="border border-slate-300 p-2 text-right">Subtotal</th></tr></thead>
+          <tbody>${(inv.items||[]).map(i => `<tr><td class="border border-slate-300 p-2">${esc(i.name)}</td><td class="border border-slate-300 p-2 text-right font-mono">${i.qty}</td><td class="border border-slate-300 p-2 text-right font-mono">${fmtIDR(i.price)}</td><td class="border border-slate-300 p-2 text-right font-mono">${fmtIDR(i.price*i.qty)}</td></tr>`).join('')}</tbody>
+        </table>
+        <div class="flex flex-wrap justify-between gap-4 items-end">
+          <div class="text-[11px] max-w-sm">
+            <div><strong>Metode Pembayaran:</strong> ${esc(inv.paymentMethod)} ${inv.refNo?`(${esc(inv.refNo)})`:''}</div>
+            ${showTax ? `<div class="mt-1"><strong>Terbilang:</strong> <em>${esc(inv.terbilang)}</em></div>` : ''}
+          </div>
+          ${showTax ? `
+            <div class="w-64 font-mono tabular space-y-1 text-[11px]">
+              <div class="flex justify-between"><span>Subtotal (Nett)</span><span>${fmtIDR(inv.subtotal)}</span></div>
+              <div class="flex justify-between"><span>Service Charge (10%)</span><span>${fmtIDR(inv.sc)}</span></div>
+              <div class="flex justify-between"><span>DPP</span><span>${fmtIDR(inv.dpp)}</span></div>
+              <div class="flex justify-between"><span>PBJT Mamin (10%)</span><span>${fmtIDR(inv.pbjt)}</span></div>
+              ${inv.beaMeterai?`<div class="flex justify-between"><span>Bea Meterai</span><span>${fmtIDR(inv.beaMeterai)}</span></div>`:''}
+              ${inv.cashRounding?`<div class="flex justify-between"><span>Pembulatan Tunai</span><span>${fmtIDR(inv.cashRounding)}</span></div>`:''}
+              <div class="flex justify-between font-bold text-sm border-t-2 border-slate-800 pt-1"><span>TOTAL</span><span>${fmtIDR(inv.totalAmount)}</span></div>
+            </div>
+          ` : `<div class="font-mono font-bold text-base">Total Tagihan: ${fmtIDR(inv.totalAmount)}</div>`}
+        </div>
+        <div class="grid grid-cols-2 gap-8 mt-10 text-center text-[11px]">
+          <div><div class="mb-12">Kasir / Petugas F&amp;B</div><div class="border-t border-slate-400 pt-1 font-semibold">${esc(inv.createdBy)}</div></div>
+          <div><div class="mb-12">Tamu / Penerima</div><div class="border-t border-slate-400 pt-1 font-semibold">${esc(inv.customerName)}</div></div>
+        </div>
+        <div class="no-print flex justify-end gap-2 mt-6 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closeNamedModal('modal-print-invoice')" class="btn btn-secondary">Tutup</button>
+          <button type="button" onclick="window.print()" class="btn btn-primary">Cetak / Simpan PDF</button>
+        </div>
+      </div>`);
+    }
+
+    function openPrintPostingModal(orderId) {
+      const o = state.pos_orders.find(x => x.id === orderId); if (!o) return;
+      const p = activeProp(), showTax = canViewTaxAndSums();
+      openNamedModal('modal-print-invoice', `<div class="p-6 print-sheet bg-white text-black text-xs">
+        <div class="flex justify-between border-b-2 border-[#0F2942] pb-3 mb-4">
+          <div><div class="text-lg font-extrabold text-[#0F2942]">${esc(p.name)}</div><div>BUKTI POSTING F&amp;B KE FOLIO KAMAR</div></div>
+          <div class="text-right font-mono"><div class="font-bold text-[#1D4ED8]">${esc(o.folioRef)}</div><div>Kamar ${esc(o.linkedRoomNumber)}</div><div>${fmtDate(o.postedAt)} ${IDTaxEngine.formatTimeID(o.postedAt)} ${p.tz}</div></div>
+        </div>
+        <div class="mb-3"><strong>Order ID:</strong> <span class="font-mono">${esc(o.id)}</span> &bull; <strong>Outlet:</strong> ${esc(o.outlet)} &bull; <strong>Petugas:</strong> ${esc(o.postedBy)}</div>
+        <table class="w-full border-collapse border border-slate-300 mb-3"><thead><tr class="bg-slate-100"><th class="border p-1.5 text-left">Item</th><th class="border p-1.5 text-right">Qty</th><th class="border p-1.5 text-right">Subtotal</th></tr></thead><tbody>${(o.items||[]).map(i => `<tr><td class="border p-1.5">${esc(i.name)}</td><td class="border p-1.5 text-right font-mono">${i.qty}</td><td class="border p-1.5 text-right font-mono">${fmtIDR(i.price*i.qty)}</td></tr>`).join('')}</tbody></table>
+        <div class="text-right font-mono font-bold text-sm">Total Diposting ke Folio: ${fmtIDR(o.totalEst)} ${showTax ? '(Termasuk SC & PBJT)' : ''}</div>
+        <div class="no-print flex justify-end gap-2 mt-5"><button type="button" onclick="closeNamedModal('modal-print-invoice')" class="btn btn-secondary">Tutup</button><button type="button" onclick="window.print()" class="btn btn-primary">Cetak Bukti</button></div>
+      </div>`);
+    }
+
+    /* =========================================================================
+       OTHER 12 ENTERPRISE MODULES
+       ========================================================================= */
+    function viewDashboard() {
+      const occRooms = state.rooms.filter(r => r.status === 'OC');
+      const roomRev = occRooms.reduce((s, r) => s + r.rate, 0);
+      const fnbRev = state.pos_orders.filter(o => o.status !== 'BATAL').reduce((s, o) => s + (o.subtotal || 0), 0);
+      const servedOpen = state.pos_orders.filter(o => o.status === 'DISAJIKAN').length;
+      return `${pageHeader('Executive Dashboard', 'Ringkasan KPI & performa real-time termasuk pendapatan F&B', `<button type="button" onclick="window.print()" class="btn btn-secondary">Cetak Flash Report</button>`)}
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          <div class="erp-card p-4"><div class="text-[10.5px] font-bold uppercase text-[var(--text-muted)]">Occupancy</div><div class="text-2xl font-extrabold text-[#1D4ED8] tabular mt-1">${Math.round((occRooms.length/state.rooms.length)*100)}%</div><div class="text-[11px] text-[var(--text-muted)]">${occRooms.length} / ${state.rooms.length} kamar</div></div>
+          <div class="erp-card p-4"><div class="text-[10.5px] font-bold uppercase text-[var(--text-muted)]">Room Revenue</div><div class="text-xl font-bold tabular mt-1">${fmtIDR(roomRev)}</div></div>
+          <div class="erp-card p-4"><div class="text-[10.5px] font-bold uppercase text-[var(--text-muted)]">F&amp;B Revenue</div><div class="text-xl font-bold tabular text-[#059669] mt-1">${fmtIDR(fnbRev)}</div></div>
+          <div class="erp-card p-4"><div class="text-[10.5px] font-bold uppercase text-[var(--text-muted)]">F&amp;B Disajikan (Unbilled)</div><div class="text-2xl font-extrabold tabular ${servedOpen?'text-[#D97706]':'text-[#059669]'} mt-1">${servedOpen}</div></div>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-4">
+          <div class="erp-card p-4 lg:col-span-7"><div class="text-xs font-bold uppercase text-[var(--text-muted)] mb-2">7-Day Occupancy &amp; Revenue Trend</div><div class="h-56 relative"><canvas id="cTrend"></canvas></div></div>
+          <div class="erp-card p-4 lg:col-span-5"><div class="text-xs font-bold uppercase text-[var(--text-muted)] mb-2">Revenue Mix</div><div class="h-56 relative"><canvas id="cMix"></canvas></div></div>
+          <div class="erp-card p-4 lg:col-span-12"><div class="text-xs font-bold uppercase text-[var(--text-muted)] mb-2">Department Sales (Live)</div><div class="h-44 relative"><canvas id="cDept"></canvas></div></div>
+        </div>`;
+    }
+    function renderDashboardCharts() {
+      if (typeof Chart === 'undefined') return;
+      Object.values(state.charts).forEach(c => { try { c.destroy(); } catch (_) {} });
+      const roomRev = state.rooms.filter(r => r.status === 'OC').reduce((s, r) => s + r.rate, 0);
+      const fnbRev = state.pos_orders.filter(o => o.status !== 'BATAL').reduce((s, o) => s + (o.subtotal || 0), 0);
+      const e1 = document.getElementById('cTrend');
+      if (e1) state.charts.t = new Chart(e1, { type: 'line', data: { labels: ['16 Des','17 Des','18 Des','19 Des','20 Des','21 Des','22 Des'], datasets: [{ label: 'Occupancy %', data: [62,68,75,70,83,79,Math.round(state.rooms.filter(r=>r.status==='OC').length/state.rooms.length*100)], borderColor: '#1D4ED8', tension: 0.3 }] }, options: { responsive: true, maintainAspectRatio: false } });
+      const e2 = document.getElementById('cMix');
+      if (e2) state.charts.m = new Chart(e2, { type: 'doughnut', data: { labels: ['Room','F&B'], datasets: [{ data: [roomRev, fnbRev], backgroundColor: ['#0F2942','#059669'] }] }, options: { responsive: true, maintainAspectRatio: false } });
+      const e3 = document.getElementById('cDept');
+      if (e3) state.charts.d = new Chart(e3, { type: 'bar', data: { labels: ['Front Office','Restoran','Room Service','Bar & Lounge'], datasets: [{ data: [roomRev, state.pos_orders.filter(o=>o.outlet==='Restoran').reduce((s,o)=>s+o.subtotal,0), state.pos_orders.filter(o=>o.outlet==='Room Service').reduce((s,o)=>s+o.subtotal,0), state.pos_orders.filter(o=>o.outlet==='Bar & Lounge').reduce((s,o)=>s+o.subtotal,0)], backgroundColor: ['#0F2942','#1D4ED8','#059669','#D97706'] }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+    }
+
+    function viewTaxRules() {
+      const s = IDTaxEngine.calculate(state.sim);
+      const pool = state.pos_orders.filter(o=>o.status!=='BATAL').reduce((a,o)=>a+Math.round(o.subtotal*state.tax_config.serviceChargeRate),0);
+      const sp = IDTaxEngine.splitServiceCharge(pool);
+      return `${pageHeader('Aturan, Pajak & Sum RI', 'UU HKPD 1/2022, PMK 131/2024, Permenaker 7/2016, UU Bea Meterai 10/2020')}
+        <div class="grid lg:grid-cols-12 gap-4 text-xs">
+          <div class="lg:col-span-6 erp-card p-4 space-y-3">
+            <div class="flex justify-between"><span class="font-bold uppercase text-[var(--text-muted)]">Simulator ++ ⇄ Nett</span><span class="badge b-success font-mono">Δ = ${fmtIDR(s.delta)}</span></div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" value="${state.sim.amount}" oninput="state.sim.amount=+this.value;renderView()" class="erp-input font-mono" />
+              <select onchange="state.sim.mode=this.value;renderView()" class="erp-input"><option value="exclusive" ${state.sim.mode==='exclusive'?'selected':''}>++ (Exclusive)</option><option value="inclusive" ${state.sim.mode==='inclusive'?'selected':''}>Nett (Inclusive)</option></select>
+            </div>
+            <div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] font-mono tabular space-y-1">
+              <div class="flex justify-between"><span>Base</span><span>${fmtIDR(s.base)}</span></div>
+              <div class="flex justify-between"><span>SC (10%)</span><span>${fmtIDR(s.sc)}</span></div>
+              <div class="flex justify-between"><span>PBJT (10%)</span><span>${fmtIDR(s.pbjt)}</span></div>
+              ${s.beaMeterai?`<div class="flex justify-between text-[#D97706]"><span>Bea Meterai</span><span>${fmtIDR(s.beaMeterai)}</span></div>`:''}
+              <div class="flex justify-between font-bold border-t pt-1"><span>TOTAL</span><span>${fmtIDR(s.payableTotal)}</span></div>
+              <div class="font-sans text-[11px] pt-1"><em>${esc(s.terbilang)}</em></div>
+            </div>
+          </div>
+          <div class="lg:col-span-6 erp-card p-4 space-y-2">
+            <div class="font-bold uppercase text-[var(--text-muted)]">Permenaker 7/2016 — Split Service Charge</div>
+            <div class="grid grid-cols-3 gap-2 font-mono tabular">
+              <div class="p-3 rounded bg-[var(--bg-subtle)] border"><div class="font-sans text-[10.5px]">3% Risiko</div><div class="font-bold mt-1">${fmtIDR(sp.breakage)}</div></div>
+              <div class="p-3 rounded bg-[var(--bg-subtle)] border"><div class="font-sans text-[10.5px]">2% SDM</div><div class="font-bold mt-1">${fmtIDR(sp.hr)}</div></div>
+              <div class="p-3 rounded bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200"><div class="font-sans text-[10.5px]">95% Pekerja</div><div class="font-bold text-[#059669] mt-1">${fmtIDR(sp.staff)}</div></div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function viewPortal() {
+      return `${pageHeader('Corporate Portal & RFP', 'Form permintaan demo B2B tersimpan di demo_leads')}
+        <div class="erp-card p-5 max-w-lg text-xs">
+          <form onsubmit="submitLead(event)" class="space-y-3">
+            <input id="ldComp" required placeholder="Nama Hotel / Perusahaan" class="erp-input w-full" />
+            <input id="ldEmail" type="email" required placeholder="Email PIC" class="erp-input w-full" />
+            <button type="submit" class="btn btn-primary w-full">Kirim Permintaan Demo</button>
+          </form>
+        </div>`;
+    }
+    function submitLead(e) {
+      e.preventDefault();
+      state.demo_leads.unshift({ id: 'LD-' + Date.now(), company: document.getElementById('ldComp').value.trim(), email: document.getElementById('ldEmail').value.trim(), createdAt: nowISO() });
+      saveDB(); toast('RFP Terkirim', 'Tersimpan di demo_leads.', 'success'); e.target.reset();
+    }
+
+    function viewFrontOffice() {
+      return `${pageHeader('Front Office & Room Rack', 'Klik kamar terisi untuk membuka Smart Folio (termasuk posting F&B POS)')}
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          ${state.rooms.map(r => `<div onclick="openFolioDrawer('${r.number}')" class="erp-card p-3 cursor-pointer hover:border-[#1D4ED8] space-y-1.5">
+            <div class="flex justify-between items-center"><span class="font-mono font-extrabold text-sm">${r.number}</span>${roomBadge(r.status)}</div>
+            <div class="text-[11px] text-[var(--text-muted)]">${esc(r.type)}</div>
+            <div class="text-xs font-semibold truncate">${esc(r.guestName || '— Kosong —')}</div>
+            <div class="font-mono tabular text-[11px] pt-1 border-t border-[var(--border-hairline)]">${fmtIDR(r.rate)}</div>
+          </div>`).join('')}
+        </div>`;
+    }
+
+    function openFolioDrawer(roomNumber) {
+      const r = state.rooms.find(x => x.number === roomNumber); if (!r) return;
+      const res = state.reservations.find(x => x.roomNumber === roomNumber && x.status === 'Checked-In');
+      const charges = res?.folioCharges || [];
+      const total = charges.reduce((s, c) => s + (c.amountGross || 0), 0);
+      const showTax = canViewTaxAndSums();
+      document.getElementById('folioDrawer').innerHTML = `
+        <div class="px-5 py-3.5 bg-[#0F2942] text-white flex justify-between items-center">
+          <div><div class="font-mono text-[10.5px] text-sky-200">SMART FOLIO &bull; KAMAR ${r.number}</div><div class="font-bold text-base">${esc(r.guestName || 'Kamar Kosong')}</div></div>
+          <button type="button" onclick="closeAllDrawers()" class="text-white text-xl">✕</button>
+        </div>
+        <div class="p-4 flex-1 overflow-y-auto space-y-3 text-xs">
+          ${res ? `
+            <div class="p-2.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)] flex justify-between items-center">
+              <span>Reservasi: <strong class="font-mono">${esc(res.code)}</strong></span>
+              <span class="badge b-success">Checked-In</span>
+            </div>
+            <table class="erp-table border border-[var(--border-hairline)]">
+              <thead><tr><th>Sumber</th><th>Deskripsi</th><th class="text-right">Nominal</th></tr></thead>
+              <tbody>
+                ${charges.map(c => `<tr>
+                  <td>${c.source === 'FNB_POS' ? '<span class="badge b-warning">F&amp;B POS</span>' : '<span class="badge b-info">ROOM</span>'}</td>
+                  <td><div class="font-semibold">${esc(c.description)}</div><div class="text-[10.5px] text-[var(--text-muted)] font-mono">${c.orderId ? `${esc(c.orderId)} &bull; ` : ''}${esc(c.outlet)} &bull; ${IDTaxEngine.formatTimeID(c.postingDate)}</div>${c.note?`<div class="text-[10.5px] italic text-[var(--text-secondary)]">${esc(c.note)}</div>`:''}</td>
+                  <td class="font-mono tabular text-right font-bold">${fmtIDR(c.amountGross)}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+            <div class="p-3 rounded bg-[var(--bg-subtle)] border border-[var(--border)] flex justify-between font-mono font-bold text-sm">
+              <span class="font-sans">Total Saldo Folio${showTax ? ' (Incl. SC & PBJT)' : ''}</span>
+              <span class="tabular">${fmtIDR(total)}</span>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="window.print()" class="btn btn-secondary flex-1">Print Folio</button>
+            </div>
+          ` : `<div class="p-6 text-center text-[var(--text-muted)]">Kamar sedang kosong (${r.status}).</div>`}
+        </div>`;
+      closeAllDrawers(); document.getElementById('drawerBackdrop').classList.add('open'); document.getElementById('folioDrawer').classList.add('open');
+    }
+
+    function viewReservations() {
+      return `${pageHeader('Reservations & Folios', 'Daftar reservasi aktif dengan integrasi live F&B charges')}
+        <div class="erp-card overflow-x-auto"><table class="erp-table"><thead><tr><th>Kode</th><th>Tamu</th><th>Kamar</th><th>Status</th><th>Item Folio</th><th>Aksi</th></tr></thead><tbody>
+          ${state.reservations.map(r => `<tr><td class="font-mono font-bold text-[#1D4ED8]">${esc(r.code)}</td><td class="font-semibold">${esc(r.guestName)}</td><td class="font-mono">${r.roomNumber}</td><td><span class="badge ${r.status==='Checked-In'?'b-success':'b-info'}">${esc(r.status)}</span></td><td class="font-mono">${(r.folioCharges||[]).length} item</td><td><button type="button" onclick="openFolioDrawer('${r.roomNumber}')" class="btn btn-secondary btn-sm">Lihat Folio</button></td></tr>`).join('')}
+        </tbody></table></div>`;
+    }
+    function viewHousekeeping() {
+      return `${pageHeader('Housekeeping Console', 'Kontrol status kamar & penugasan attendant')}
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">${state.rooms.map(r => `<div class="erp-card p-3 text-xs space-y-2"><div class="flex justify-between"><strong class="font-mono">Kamar ${r.number}</strong>${roomBadge(r.status)}</div><div class="text-[11px] text-[var(--text-muted)]">Attendant: ${esc(r.attendant)}</div>${r.status==='VD'?`<button type="button" onclick="rStatus('${r.number}','VC')" class="btn btn-success btn-sm w-full">Tandai Clean (VC)</button>`:''}</div>`).join('')}</div>`;
+    }
+    function rStatus(num, st) { const r = state.rooms.find(x => x.number === num); if (r) r.status = st; saveDB(); renderView(); toast('Status Updated', `Kamar ${num} → ${st}`, 'success'); }
+    function viewILogistic() {
+      return `${pageHeader('iLogistic & Procurement', 'Monitoring stok gudang & par level')}
+        <div class="erp-card overflow-x-auto"><table class="erp-table"><thead><tr><th>SKU</th><th>Item</th><th>Stok / Par</th><th>Status</th></tr></thead><tbody>
+          ${state.inventory.map(i => `<tr><td class="font-mono font-bold">${esc(i.sku)}</td><td>${esc(i.name)}</td><td class="font-mono">${i.stock} / ${i.par} ${esc(i.unit)}</td><td>${i.stock<i.par?'<span class="badge b-danger">Menipis</span>':'<span class="badge b-success">OK</span>'}</td></tr>`).join('')}
+        </tbody></table></div>`;
+    }
+    function viewBackOffice() {
+      const dr = state.ar_ap_ledger.reduce((s,l)=>s+(l.debit||0),0), cr = state.ar_ap_ledger.reduce((s,l)=>s+(l.credit||0),0);
+      return `${pageHeader('Back Office & GL Ledger', 'Otomatis menerima jurnal pendapatan, pembayaran, & AR dari Invoice F&B', `<span class="badge ${dr===cr?'b-success':'b-danger'} font-mono">Dr ${fmtIDR(dr)} / Cr ${fmtIDR(cr)}</span><button type="button" onclick="exportCSV('ar-ap-ledger.csv',[['Tanggal','Ref','CoA','Akun','Debit','Kredit'],...state.ar_ap_ledger.map(l=>[l.date,l.ref,l.coa,l.account,l.debit,l.credit])])" class="btn btn-secondary">Export CSV</button>`)}
+        <div class="erp-card overflow-x-auto"><table class="erp-table"><thead><tr><th>Tanggal</th><th>Ref</th><th>CoA</th><th>Akun</th><th class="text-right">Debit</th><th class="text-right">Kredit</th><th>Keterangan</th></tr></thead><tbody>
+          ${state.ar_ap_ledger.map(l => `<tr><td class="font-mono">${fmtDate(l.date)}</td><td class="font-mono font-bold">${esc(l.ref)}</td><td class="font-mono">${esc(l.coa)}</td><td>${esc(l.account)}</td><td class="font-mono tabular text-right">${l.debit?fmtIDR(l.debit):'—'}</td><td class="font-mono tabular text-right">${l.credit?fmtIDR(l.credit):'—'}</td><td class="text-[11px] text-[var(--text-muted)]">${esc(l.desc)}</td></tr>`).join('')}
+        </tbody></table></div>`;
+    }
+    function viewBanquetGolf() {
+      return `${pageHeader('Banquet, MICE & Events', 'Daftar Banquet Event Order (BEO)')}
+        <div class="erp-card overflow-x-auto"><table class="erp-table"><thead><tr><th>Ref</th><th>Acara</th><th>Venue</th><th>Tanggal</th><th>Pax</th><th>Status</th></tr></thead><tbody>
+          ${state.banquet_events.map(b => `<tr><td class="font-mono font-bold text-[#1D4ED8]">${esc(b.ref)}</td><td>${esc(b.name)}</td><td>${esc(b.venue)}</td><td class="font-mono">${fmtDate(b.date)}</td><td class="font-mono">${b.pax}</td><td><span class="badge b-success">${b.status}</span></td></tr>`).join('')}
+        </tbody></table></div>`;
+    }
+    function viewNightAudit() {
+      const openFnb = state.pos_orders.filter(o => o.status === 'DISAJIKAN').length;
+      return `${pageHeader('Night Audit Runner', `Close-of-Day untuk ${fmtDate(state.bizDate)}`)}
+        <div class="erp-card p-5 max-w-xl text-xs space-y-3">
+          ${openFnb > 0 ? `<div class="p-3 rounded bg-amber-50 border border-amber-300 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200"><strong>Peringatan:</strong> Terdapat <strong>${openFnb}</strong> order F&amp;B berstatus <strong>DISAJIKAN</strong> yang belum masuk Folio atau Invoice!</div>` : `<div class="p-3 rounded bg-emerald-50 border border-emerald-300 text-emerald-900">Semua order F&amp;B Disajikan sudah selesai dibill.</div>`}
+          <button type="button" onclick="state.bizDate=addDays(state.bizDate,1);saveDB();updateChrome();renderView();toast('Night Audit Selesai','Business Date dimajukan.','success')" class="btn btn-primary">Roll Business Date</button>
+        </div>`;
+    }
+    function viewApiStudio() {
+      return `${pageHeader('Backend API & DB Studio', 'Explorer LocalDB v4 & audit trail permanen (IT Only)')}
+        <div class="tab-bar"><button type="button" onclick="state.apiTab='db';renderView()" class="tab-btn ${state.apiTab==='db'?'active':''}">Database Explorer</button><button type="button" onclick="state.apiTab='audit';renderView()" class="tab-btn ${state.apiTab==='audit'?'active':''}">Audit Logs (${state.audit_logs.length})</button></div>
+        ${state.apiTab === 'db' ? `
+          <div class="flex flex-wrap gap-1.5 mb-2">${['pos_orders','fnb_invoices','reservations','ar_ap_ledger','users','audit_logs'].map(c => `<button type="button" onclick="state.apiCol='${c}';renderView()" class="btn btn-sm ${state.apiCol===c?'btn-primary':'btn-secondary'} font-mono">${c} (${state[c].length})</button>`).join('')}</div>
+          <div class="erp-card p-3 bg-[#0B1220] text-sky-200 font-mono text-[11px] overflow-auto max-h-96"><pre>${esc(JSON.stringify(state[state.apiCol], null, 2))}</pre></div>
+        ` : `
+          <div class="erp-card overflow-x-auto"><table class="erp-table font-mono text-[11px]"><thead><tr><th>Waktu</th><th>Actor</th><th>Action</th><th>Status</th><th>Detail</th></tr></thead><tbody>
+            ${state.audit_logs.map(a => `<tr><td>${esc(a.ts.replace('T',' ').slice(0,19))}</td><td>${esc(a.actor)}</td><td class="font-bold text-[#1D4ED8]">${esc(a.action)}</td><td>${esc(a.status)}</td><td class="font-sans">${esc(a.detail)}</td></tr>`).join('')}
+          </tbody></table></div>
+        `}`;
+    }
+    function viewItRbac() {
+      const pend = state.users.filter(u => u.status === 'PENDING_IT_APPROVAL');
+      return `${pageHeader('IT User & RBAC Governance', 'Approval pendaftaran akun baru & kontrol peran')}
+        <div class="erp-card p-4 mb-4 text-xs space-y-2">
+          <div class="font-bold uppercase text-[var(--text-muted)]">Antrean Approval IT (${pend.length})</div>
+          ${pend.map(u => `<div class="p-3 rounded bg-amber-50 dark:bg-amber-950/20 border border-amber-200 flex justify-between items-center gap-2"><div><strong>${esc(u.fullName)}</strong> (<span class="font-mono">${esc(u.username)}</span>) — ${ROLE_META[u.role].label}</div><div class="flex gap-1.5"><button type="button" onclick="approveU('${u.id}')" class="btn btn-success btn-sm">Setujui</button><button type="button" onclick="rejectU('${u.id}')" class="btn btn-danger btn-sm">Tolak</button></div></div>`).join('') || '<div class="text-[var(--text-muted)]">Tidak ada antrean.</div>'}
+        </div>
+        <div class="erp-card overflow-x-auto"><table class="erp-table"><thead><tr><th>Username</th><th>Nama</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody>
+          ${state.users.map(u => `<tr><td class="font-mono font-bold">${esc(u.username)}</td><td>${esc(u.fullName)}</td><td class="font-mono text-[11px]">${esc(u.email)}</td><td><span class="badge ${ROLE_META[u.role].badge}">${ROLE_META[u.role].label}</span></td><td><span class="badge ${u.status==='ACTIVE'?'b-success':'b-warning'}">${u.status}</span></td></tr>`).join('')}
+        </tbody></table></div>`;
+    }
+    function approveU(id) { const u = state.users.find(x => x.id === id); if (u) u.status = 'ACTIVE'; saveDB(); renderSidebar(); renderView(); toast('Disetujui', `${u.username} kini aktif.`, 'success'); }
+    function rejectU(id) { state.users = state.users.filter(x => x.id !== id); saveDB(); renderSidebar(); renderView(); }
+
+    /* =========================================================================
+       10. BOOTSTRAP
+       ========================================================================= */
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); }
+      if (e.key === 'Escape') { closeModal(); closeNamedModal('modal-fnb-folio'); closeNamedModal('modal-fnb-invoice'); closeNamedModal('modal-print-invoice'); closeAllDrawers(); }
+    });
+    window.addEventListener('DOMContentLoaded', () => {
+      const t = localStorage.getItem(THEME_KEY); if (t) document.documentElement.setAttribute('data-theme', t);
+      loadDB(); setInterval(updateClock, 1000);
+      try {
+        const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        if (s && s.userId) { const u = state.users.find(x => x.id === s.userId && x.status === 'ACTIVE'); if (u) { state.currentUser = u; enterApp(); return; } }
+      } catch (_) {}
+      renderAuthGate();
+    });
+  </script>
+</body>
+</html>
