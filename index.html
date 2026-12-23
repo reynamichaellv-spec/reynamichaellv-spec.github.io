@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Davpitality Enterprise PMS v3.1 — Indonesian Hospitality ERP</title>
+  <title>Davpitality Enterprise PMS v3.2 — Indonesian Hospitality ERP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -179,7 +179,7 @@
             </svg>
             <div>
               <div class="text-xl font-extrabold tracking-tight leading-none">Davpitality</div>
-              <div class="text-[11px] font-medium text-sky-200 tracking-wider uppercase mt-1">Enterprise PMS &bull; v3.1</div>
+              <div class="text-[11px] font-medium text-sky-200 tracking-wider uppercase mt-1">Enterprise PMS &bull; v3.2</div>
             </div>
           </div>
           <h1 class="text-2xl lg:text-3xl font-bold tracking-tight mt-10 leading-snug max-w-lg">
@@ -226,7 +226,7 @@
           </svg>
           <div class="hidden sm:block leading-tight">
             <div class="text-[12px] font-extrabold tracking-wide">DAVPITALITY</div>
-            <div class="text-[9.5px] text-sky-200 tracking-wider">ENTERPRISE PMS v3.1</div>
+            <div class="text-[9.5px] text-sky-200 tracking-wider">ENTERPRISE PMS v3.2</div>
           </div>
         </div>
         <select id="hdrProperty" onchange="switchProperty(this.value)" class="hidden md:block bg-[#173A5C] text-white border border-white/20 rounded px-2 py-1 text-[11px] font-medium outline-none cursor-pointer"></select>
@@ -241,7 +241,7 @@
         <div id="hdrBizDate" class="hidden xl:flex items-center gap-1.5 px-2 py-1 rounded bg-[#173A5C] border border-white/15 font-mono text-[10.5px]"></div>
         <div id="hdrClock" class="hidden lg:block font-mono text-[10.5px] text-sky-200 px-1.5"></div>
         <button type="button" id="hdrDbBadge" onclick="if(state.currentUser?.role==='it_officer') navigate('api_studio')" class="hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded bg-[#173A5C] border border-white/15 font-mono text-[10.5px] text-emerald-300">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> LocalDB v4 &bull; Synced
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> LocalDB v5 &bull; Synced
         </button>
         <button type="button" onclick="toggleNotifPopover()" class="relative p-1.5 rounded hover:bg-white/10 text-white" title="Notifikasi">
           <span id="icoBellHdr"></span>
@@ -275,7 +275,7 @@
     <!-- Slide-up Live API Monitor Drawer (IT Officer ONLY) -->
     <div id="apiDrawer" class="api-drawer no-print">
       <div class="px-3 py-2 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex justify-between items-center text-xs">
-        <div class="font-mono font-bold">Live API Monitor — DavpitalityAPI v3.1</div>
+        <div class="font-mono font-bold">Live API Monitor — DavpitalityAPI v3.2</div>
         <div class="flex gap-2">
           <button type="button" onclick="state.apiLogs=[];renderApiDrawer()" class="btn btn-secondary btn-sm">Clear</button>
           <button type="button" onclick="toggleApiDrawer()" class="btn btn-secondary btn-sm">Tutup</button>
@@ -313,9 +313,9 @@
     /* =========================================================================
        1. CONSTANTS, ICONS & HELPERS
        ========================================================================= */
-    const DB_KEY = 'davpitality_db_v4';
-    const SESSION_KEY = 'davpitality_session_v4';
-    const THEME_KEY = 'davpitality_theme_v4';
+    const DB_KEY = 'davpitality_db_v5';
+    const SESSION_KEY = 'davpitality_session_v5';
+    const THEME_KEY = 'davpitality_theme_v5';
 
     const ICONS = {
       menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -670,7 +670,7 @@
         { id: 'BEO-1', ref: 'BEO-2612-001', name: 'Rakernas PT Nusantara Mandiri', venue: 'Grand Ballroom', date: '2026-12-28', pax: 120, rate: 450000, status: 'Confirmed' }
       ];
       const audit_logs = [
-        { id: 'AUD-1', ts: nowISO(), actor: 'system', action: 'SEED_V4', status: '200', detail: 'Initialized Davpitality v3.1 DB (davpitality_db_v4) with 7 F&B orders across all statuses' }
+        { id: 'AUD-1', ts: nowISO(), actor: 'system', action: 'SEED_V5', status: '200', detail: 'Initialized Davpitality v3.2 DB (davpitality_db_v5) with 7 F&B orders across all statuses' }
       ];
 
       return {
@@ -780,6 +780,85 @@
       const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = filename; a.click();
       toast('CSV Diekspor', filename, 'success');
+    }
+
+    /* REYA Art Hotel — branded Office / PDF export engine */
+    const REYA_LOGO_SVG = (h = 54) => `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" height="${h}" role="img" aria-label="REYA Art Hotel Logo" style="display:block;">
+        <g fill="#0B1931" font-family="Georgia, 'Times New Roman', serif">
+          <text x="130" y="74" text-anchor="middle" font-size="68" font-weight="400" letter-spacing="-8">RA</text>
+          <path d="M108 46 Q130 34 152 54" stroke="#0B1931" stroke-width="2.4" fill="none"/>
+        </g>
+        <text x="130" y="116" text-anchor="middle" font-family="Inter, 'Segoe UI', sans-serif" font-size="34" font-weight="600" letter-spacing="10" fill="#0B1931">REYA</text>
+        <text x="130" y="138" text-anchor="middle" font-family="Inter, 'Segoe UI', sans-serif" font-size="13" font-weight="500" letter-spacing="5" fill="#B8934F">ART HOTEL</text>
+      </svg>`;
+
+    function buildBrandHeaderHtml(docTitle, docRef, metaLines = []) {
+      const p = activeProp();
+      return `<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #0B1931;padding-bottom:12px;margin-bottom:16px;gap:16px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="flex-shrink:0;">${REYA_LOGO_SVG(58)}</div>
+          <div style="font-size:10.5px;color:#334155;line-height:1.45;">
+            <div style="font-size:13px;font-weight:800;color:#0B1931;">${esc(p.name)}</div>
+            <div>${esc(p.address)}</div>
+            <div>Telp: ${esc(p.phone)} &bull; NPWP: <span style="font-family:monospace;">${esc(p.npwp)}</span></div>
+          </div>
+        </div>
+        <div style="text-align:right;font-family:monospace;font-size:10.5px;line-height:1.5;color:#0F172A;">
+          <div style="font-size:13px;font-weight:800;color:#0B1931;letter-spacing:0.04em;">${esc(docTitle)}</div>
+          <div style="color:#1D4ED8;font-weight:700;font-size:11.5px;">${esc(docRef)}</div>
+          ${metaLines.map(l => `<div>${esc(l)}</div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    function downloadOfficeDoc({ filename, title, subtitle = '', bodyHtml, type = 'excel' }) {
+      const p = activeProp();
+      const isExcel = type === 'excel';
+      const mime = isExcel ? 'application/vnd.ms-excel;charset=utf-8' : 'application/msword;charset=utf-8';
+      const ext = isExcel ? '.xls' : '.doc';
+      const finalName = filename.endsWith(ext) ? filename : `${filename}${ext}`;
+      const html = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
+        body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#0F172A;margin:18px}table{width:100%;border-collapse:collapse;margin-top:8px}th{background:#0B1931;color:#fff;font-size:9.5pt;padding:6px 8px;border:1px solid #0B1931;text-align:left}td{font-size:9.5pt;padding:5px 8px;border:1px solid #CBD5E1;vertical-align:top}.num{text-align:right;font-family:Consolas,monospace;white-space:nowrap}.tot td{background:#F1F5F9;font-weight:bold;border-top:2px solid #0B1931}.brand-bar{border-bottom:2px solid #0B1931;padding-bottom:8px;margin-bottom:12px}.gold{color:#B8934F;letter-spacing:3px;font-weight:bold;font-size:8.5pt}
+      </style></head><body><div class="brand-bar"><table><tr><td style="border:none;padding:0;width:65%">
+        <div style="font-family:Georgia,serif;font-size:18pt;font-weight:bold;color:#0B1931;letter-spacing:2px;">RA &nbsp;|&nbsp; REYA</div><div class="gold">ART HOTEL</div>
+        <div style="font-size:9pt;color:#334155;margin-top:2px;">${esc(p.name)} &bull; ${esc(p.address)} &bull; NPWP: ${esc(p.npwp)}</div>
+      </td><td style="border:none;padding:0;text-align:right"><div style="font-size:13pt;font-weight:bold;color:#0B1931;">${esc(title)}</div><div style="font-size:9.5pt;color:#475569;">${esc(subtitle)}</div><div style="font-size:8.5pt;color:#64748B;">Dicetak: ${fmtDate(state.bizDate)} ${IDTaxEngine.formatTimeID(nowISO())} ${p.tz}</div></td></tr></table></div>${bodyHtml}</body></html>`;
+      const blob = new Blob(['\uFEFF', html], { type: mime });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = finalName; a.click();
+      toast(isExcel ? 'Excel (.xls) Diekspor' : 'Word / Office (.doc) Diekspor', finalName, 'success');
+    }
+
+    function exportFolioOffice(roomNumber, type = 'excel') {
+      const r = state.rooms.find(x => x.number === roomNumber);
+      const res = state.reservations.find(x => x.roomNumber === roomNumber && x.status === 'Checked-In');
+      if (!r || !res) return;
+      const charges = res.folioCharges || [];
+      const total = charges.reduce((s, c) => s + (c.amountGross || 0), 0);
+      const bodyHtml = `<table><tr><td><strong>Kode Reservasi:</strong> ${esc(res.code)}</td><td><strong>Tamu:</strong> ${esc(res.guestName)}</td></tr><tr><td><strong>Kamar / Tipe:</strong> ${esc(r.number)} — ${esc(r.type)}</td><td><strong>Check-In / Out:</strong> ${fmtDate(res.checkIn)} s/d ${fmtDate(res.checkOut)}</td></tr></table>
+        <table><thead><tr><th>Tanggal</th><th>Outlet / Sumber</th><th>Deskripsi</th><th>Petugas</th><th style="text-align:right">Nominal (IDR)</th></tr></thead><tbody>
+        ${charges.map(c => `<tr><td>${fmtDate(c.postingDate)}</td><td>${esc(c.outlet || c.source || '-')}</td><td>${esc(c.description)}</td><td>${esc(c.postedBy || '-')}</td><td class="num">${fmtIDR(c.amountGross)}</td></tr>`).join('')}
+        <tr class="tot"><td colspan="4" style="text-align:right">TOTAL SALDO FOLIO</td><td class="num">${fmtIDR(total)}</td></tr></tbody></table>`;
+      downloadOfficeDoc({ filename: `Folio-REYA-${res.code}-Kamar-${r.number}`, title: 'GUEST FOLIO STATEMENT', subtitle: `Kamar ${r.number} — ${res.guestName} (${res.code})`, bodyHtml, type });
+    }
+
+    function exportInvoiceOffice(invId, type = 'excel') {
+      const inv = state.fnb_invoices.find(x => x.id === invId);
+      if (!inv) return;
+      const bodyHtml = `<table><tr><td><strong>Kepada:</strong> ${esc(inv.customerName)}</td><td><strong>Status:</strong> ${esc(inv.paymentStatus)}</td></tr><tr><td><strong>Metode:</strong> ${esc(inv.paymentMethod)}</td><td><strong>Order:</strong> ${esc(inv.orderId)}</td></tr></table>
+        <table><thead><tr><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Harga</th><th style="text-align:right">Subtotal</th></tr></thead><tbody>
+        ${(inv.items || []).map(i => `<tr><td>${esc(i.name)}</td><td class="num">${i.qty}</td><td class="num">${fmtIDR(i.price)}</td><td class="num">${fmtIDR(i.price * i.qty)}</td></tr>`).join('')}
+        <tr><td colspan="3" style="text-align:right">Subtotal (Nett)</td><td class="num">${fmtIDR(inv.subtotal)}</td></tr><tr><td colspan="3" style="text-align:right">Service Charge</td><td class="num">${fmtIDR(inv.sc)}</td></tr><tr><td colspan="3" style="text-align:right">PBJT Mamin</td><td class="num">${fmtIDR(inv.pbjt)}</td></tr>${inv.beaMeterai ? `<tr><td colspan="3" style="text-align:right">Bea Meterai</td><td class="num">${fmtIDR(inv.beaMeterai)}</td></tr>` : ''}<tr class="tot"><td colspan="3" style="text-align:right">TOTAL</td><td class="num">${fmtIDR(inv.totalAmount)}</td></tr></tbody></table>`;
+      downloadOfficeDoc({ filename: `Invoice-REYA-${inv.invoiceNo.replaceAll('/','-')}`, title: 'OFFICIAL F&B INVOICE', subtitle: `${inv.invoiceNo} — ${fmtDate(inv.createdAt)}`, bodyHtml, type });
+    }
+
+    function exportLedgerOffice(type = 'excel') {
+      const dr = state.ar_ap_ledger.reduce((s, l) => s + (l.debit || 0), 0);
+      const cr = state.ar_ap_ledger.reduce((s, l) => s + (l.credit || 0), 0);
+      const bodyHtml = `<table><thead><tr><th>Tanggal</th><th>Referensi</th><th>CoA</th><th>Akun</th><th style="text-align:right">Debit</th><th style="text-align:right">Kredit</th><th>Keterangan</th></tr></thead><tbody>
+        ${state.ar_ap_ledger.map(l => `<tr><td>${fmtDate(l.date)}</td><td>${esc(l.ref)}</td><td>${esc(l.coa)}</td><td>${esc(l.account)}</td><td class="num">${l.debit ? fmtIDR(l.debit) : '—'}</td><td class="num">${l.credit ? fmtIDR(l.credit) : '—'}</td><td>${esc(l.desc)}</td></tr>`).join('')}
+        <tr class="tot"><td colspan="4" style="text-align:right">TOTAL JURNAL</td><td class="num">${fmtIDR(dr)}</td><td class="num">${fmtIDR(cr)}</td><td>${dr === cr ? 'BALANCED' : 'UNBALANCED'}</td></tr></tbody></table>`;
+      downloadOfficeDoc({ filename: `GL-Ledger-REYA-${state.bizDate}`, title: 'GENERAL LEDGER & AR/AP REPORT', subtitle: `Business Date: ${fmtDate(state.bizDate)}`, bodyHtml, type });
     }
     const activeProp = () => state.properties.find(p => p.code === state.activeProperty) || state.properties[0];
 
@@ -1031,7 +1110,7 @@
     }
 
     /* =========================================================================
-       CORE UPGRADE (v3.1) — MODULE F&B / POS & KOT (3 TABS + FOLIO & INVOICE)
+       CORE UPGRADE (v3.2) — MODULE F&B / POS & KOT (3 TABS + FOLIO & INVOICE)
        ========================================================================= */
     function viewFnbPos() {
       const servedCount = state.pos_orders.filter(o => o.status === 'DISAJIKAN').length;
@@ -1617,10 +1696,7 @@
       const inv = state.fnb_invoices.find(x => x.id === invId); if (!inv) return;
       const p = activeProp(), showTax = canViewTaxAndSums();
       openNamedModal('modal-print-invoice', `<div class="p-6 print-sheet bg-white text-black text-xs">
-        <div class="flex justify-between items-start border-b-2 border-[#0F2942] pb-3 mb-4">
-          <div><div class="text-lg font-extrabold text-[#0F2942]">${esc(p.name)}</div><div>${esc(p.address)}</div><div>Telp: ${esc(p.phone)} &bull; NPWP: <span class="font-mono">${esc(p.npwp)}</span></div></div>
-          <div class="text-right font-mono"><div class="text-sm font-extrabold">OFFICIAL F&amp;B INVOICE</div><div class="text-[#1D4ED8] font-bold">${esc(inv.invoiceNo)}</div><div>Order: ${esc(inv.orderId)}</div><div>${fmtDate(inv.createdAt)} ${IDTaxEngine.formatTimeID(inv.createdAt)} ${p.tz}</div></div>
-        </div>
+        ${buildBrandHeaderHtml('OFFICIAL F&B INVOICE', inv.invoiceNo, [`Order: ${inv.orderId}`, `${fmtDate(inv.createdAt)} ${IDTaxEngine.formatTimeID(inv.createdAt)} ${p.tz}`])}
         <div class="flex justify-between items-center mb-4 p-2.5 bg-slate-50 border border-slate-200 rounded">
           <div><strong>Kepada:</strong> ${esc(inv.customerName)} ${inv.npwp?`<div class="font-mono text-[10.5px]">NPWP/NIK: ${esc(inv.npwp)}</div>`:''} ${inv.companyAddress?`<div class="text-[10.5px]">${esc(inv.companyAddress)}</div>`:''}</div>
           <div class="px-3 py-1 rounded border-2 font-mono font-extrabold text-sm ${inv.paymentStatus==='LUNAS'?'border-emerald-700 text-emerald-700':'border-amber-600 text-amber-700'}">${esc(inv.paymentStatus)}</div>
@@ -1651,6 +1727,8 @@
           <div><div class="mb-12">Tamu / Penerima</div><div class="border-t border-slate-400 pt-1 font-semibold">${esc(inv.customerName)}</div></div>
         </div>
         <div class="no-print flex justify-end gap-2 mt-6 pt-3 border-t border-slate-200">
+          <button type="button" onclick="exportInvoiceOffice('${inv.id}','excel')" class="btn btn-secondary">Excel (.xls)</button>
+          <button type="button" onclick="exportInvoiceOffice('${inv.id}','word')" class="btn btn-secondary">Word (.doc)</button>
           <button type="button" onclick="closeNamedModal('modal-print-invoice')" class="btn btn-secondary">Tutup</button>
           <button type="button" onclick="window.print()" class="btn btn-primary">Cetak / Simpan PDF</button>
         </div>
@@ -1766,6 +1844,32 @@
         </div>`;
     }
 
+    function openPrintFolioModal(roomNumber) {
+      const r = state.rooms.find(x => x.number === roomNumber);
+      const res = state.reservations.find(x => x.roomNumber === roomNumber && x.status === 'Checked-In');
+      if (!r || !res) return;
+      const p = activeProp();
+      const charges = res.folioCharges || [];
+      const total = charges.reduce((s, c) => s + (c.amountGross || 0), 0);
+      openNamedModal('modal-print-invoice', `<div class="p-6 print-sheet bg-white text-black text-xs">
+        ${buildBrandHeaderHtml('GUEST FOLIO STATEMENT', res.code, [`Kamar: ${r.number} (${r.type})`, `Dicetak: ${fmtDate(state.bizDate)} ${p.tz}`])}
+        <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 border border-slate-300 rounded mb-4">
+          <div><strong>Nama Tamu:</strong> ${esc(res.guestName)}</div><div><strong>Identitas:</strong> <span class="font-mono">${esc(res.nik || '-')}</span></div>
+          <div><strong>Check-In:</strong> ${fmtDate(res.checkIn)}</div><div><strong>Check-Out:</strong> ${fmtDate(res.checkOut)}</div>
+        </div>
+        <table class="w-full border-collapse border border-slate-300 mb-4"><thead><tr class="bg-[#0B1931] text-white"><th class="border p-2 text-left">Tanggal</th><th class="border p-2 text-left">Outlet</th><th class="border p-2 text-left">Deskripsi</th><th class="border p-2 text-right">Nominal</th></tr></thead><tbody>
+          ${charges.map(c => `<tr><td class="border p-2 font-mono">${fmtDate(c.postingDate)}</td><td class="border p-2">${esc(c.outlet || c.source || '-')}</td><td class="border p-2">${esc(c.description)}</td><td class="border p-2 text-right font-mono">${fmtIDR(c.amountGross)}</td></tr>`).join('') || '<tr><td colspan="4" class="border p-4 text-center">Belum ada transaksi folio.</td></tr>'}
+          <tr class="bg-slate-100 font-bold"><td colspan="3" class="border p-2 text-right">TOTAL SALDO FOLIO</td><td class="border p-2 text-right font-mono">${fmtIDR(total)}</td></tr>
+        </tbody></table>
+        <div class="no-print flex flex-wrap justify-end gap-2 mt-6 pt-3 border-t border-slate-200">
+          <button type="button" onclick="exportFolioOffice('${r.number}','excel')" class="btn btn-secondary">Excel (.xls)</button>
+          <button type="button" onclick="exportFolioOffice('${r.number}','word')" class="btn btn-secondary">Word (.doc)</button>
+          <button type="button" onclick="closeNamedModal('modal-print-invoice')" class="btn btn-secondary">Tutup</button>
+          <button type="button" onclick="window.print()" class="btn btn-primary">Cetak / Simpan PDF</button>
+        </div>
+      </div>`);
+    }
+
     function openFolioDrawer(roomNumber) {
       const r = state.rooms.find(x => x.number === roomNumber); if (!r) return;
       const res = state.reservations.find(x => x.roomNumber === roomNumber && x.status === 'Checked-In');
@@ -1798,7 +1902,9 @@
               <span class="tabular">${fmtIDR(total)}</span>
             </div>
             <div class="flex gap-2">
-              <button type="button" onclick="window.print()" class="btn btn-secondary flex-1">Print Folio</button>
+              <button type="button" onclick="closeAllDrawers();openPrintFolioModal('${r.number}')" class="btn btn-secondary flex-1">Print / PDF</button>
+              <button type="button" onclick="exportFolioOffice('${r.number}','excel')" class="btn btn-secondary">Excel</button>
+              <button type="button" onclick="exportFolioOffice('${r.number}','word')" class="btn btn-secondary">Word</button>
             </div>
           ` : `<div class="p-6 text-center text-[var(--text-muted)]">Kamar sedang kosong (${r.status}).</div>`}
         </div>`;
@@ -1824,7 +1930,7 @@
     }
     function viewBackOffice() {
       const dr = state.ar_ap_ledger.reduce((s,l)=>s+(l.debit||0),0), cr = state.ar_ap_ledger.reduce((s,l)=>s+(l.credit||0),0);
-      return `${pageHeader('Back Office & GL Ledger', 'Otomatis menerima jurnal pendapatan, pembayaran, & AR dari Invoice F&B', `<span class="badge ${dr===cr?'b-success':'b-danger'} font-mono">Dr ${fmtIDR(dr)} / Cr ${fmtIDR(cr)}</span><button type="button" onclick="exportCSV('ar-ap-ledger.csv',[['Tanggal','Ref','CoA','Akun','Debit','Kredit'],...state.ar_ap_ledger.map(l=>[l.date,l.ref,l.coa,l.account,l.debit,l.credit])])" class="btn btn-secondary">Export CSV</button>`)}
+      return `${pageHeader('Back Office & GL Ledger', 'Otomatis menerima jurnal pendapatan, pembayaran, & AR dari Invoice F&B', `<span class="badge ${dr===cr?'b-success':'b-danger'} font-mono">Dr ${fmtIDR(dr)} / Cr ${fmtIDR(cr)}</span><button type="button" onclick="window.print()" class="btn btn-secondary">PDF / Print</button><button type="button" onclick="exportLedgerOffice('excel')" class="btn btn-secondary">Excel (.xls)</button><button type="button" onclick="exportLedgerOffice('word')" class="btn btn-secondary">Word (.doc)</button><button type="button" onclick="exportCSV('ar-ap-ledger.csv',[['Tanggal','Ref','CoA','Akun','Debit','Kredit'],...state.ar_ap_ledger.map(l=>[l.date,l.ref,l.coa,l.account,l.debit,l.credit])])" class="btn btn-secondary">CSV</button>`)}
         <div class="erp-card overflow-x-auto"><table class="erp-table"><thead><tr><th>Tanggal</th><th>Ref</th><th>CoA</th><th>Akun</th><th class="text-right">Debit</th><th class="text-right">Kredit</th><th>Keterangan</th></tr></thead><tbody>
           ${state.ar_ap_ledger.map(l => `<tr><td class="font-mono">${fmtDate(l.date)}</td><td class="font-mono font-bold">${esc(l.ref)}</td><td class="font-mono">${esc(l.coa)}</td><td>${esc(l.account)}</td><td class="font-mono tabular text-right">${l.debit?fmtIDR(l.debit):'—'}</td><td class="font-mono tabular text-right">${l.credit?fmtIDR(l.credit):'—'}</td><td class="text-[11px] text-[var(--text-muted)]">${esc(l.desc)}</td></tr>`).join('')}
         </tbody></table></div>`;
@@ -1844,7 +1950,7 @@
         </div>`;
     }
     function viewApiStudio() {
-      return `${pageHeader('Backend API & DB Studio', 'Explorer LocalDB v4 & audit trail permanen (IT Only)')}
+      return `${pageHeader('Backend API & DB Studio', 'Explorer LocalDB v5 & audit trail permanen (IT Only)')}
         <div class="tab-bar"><button type="button" onclick="state.apiTab='db';renderView()" class="tab-btn ${state.apiTab==='db'?'active':''}">Database Explorer</button><button type="button" onclick="state.apiTab='audit';renderView()" class="tab-btn ${state.apiTab==='audit'?'active':''}">Audit Logs (${state.audit_logs.length})</button></div>
         ${state.apiTab === 'db' ? `
           <div class="flex flex-wrap gap-1.5 mb-2">${['pos_orders','fnb_invoices','reservations','ar_ap_ledger','users','audit_logs'].map(c => `<button type="button" onclick="state.apiCol='${c}';renderView()" class="btn btn-sm ${state.apiCol===c?'btn-primary':'btn-secondary'} font-mono">${c} (${state[c].length})</button>`).join('')}</div>
